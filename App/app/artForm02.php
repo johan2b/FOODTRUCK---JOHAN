@@ -244,10 +244,29 @@ if ($fechaEvento !== "") {
 // Pedido: los nombres y precios salen del catálogo del servidor, nunca del navegador.
 if ($pedidoRecibido !== "") {
     $carta = require $basePath . "/App/config/carta.php";
+    $menu = require $basePath . "/App/config/menu.php";
+
+    // Productos que se pueden pedir: cada hamburguesa y cada uno de sus menús
+    // ("<hamburguesa>--menu-<opción>", App/config/menu.php).
+    $productos = [];
+    foreach ($carta as $idCarta => $plato) {
+        $productos[$idCarta] = ["nombre" => $plato["nombre"], "centimos" => $plato["centimos"]];
+
+        foreach ($menu["opciones"] as $idOpcion => $opcion) {
+            $productos[$idCarta . "--menu-" . $idOpcion] = [
+                "nombre" => sprintf($menu["nombre"][$lang], $plato["nombre"], $opcion[$lang]),
+                "centimos" => $plato["centimos"] + $menu["suplemento"],
+            ];
+        }
+    }
+
     $pedido = json_decode($pedidoRecibido, true);
-    // Lista (claves 0..n-1) de 1 a 10 líneas; array_is_list() exigiría PHP 8.1.
+    // Lista (claves 0..n-1) de 1 a una línea por producto; array_is_list() exigiría PHP 8.1.
     $pedidoValido =
-        is_array($pedido) && count($pedido) >= 1 && count($pedido) <= 10 && array_keys($pedido) === range(0, count($pedido) - 1);
+        is_array($pedido) &&
+        count($pedido) >= 1 &&
+        count($pedido) <= count($productos) &&
+        array_keys($pedido) === range(0, count($pedido) - 1);
     $lineasPedido = [];
     $totalPedido = 0;
 
@@ -257,14 +276,14 @@ if ($pedidoRecibido !== "") {
             ? filter_var($linea["cantidad"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 20]])
             : false;
 
-        if (!isset($carta[$id]) || $cantidad === false) {
+        if (!isset($productos[$id]) || $cantidad === false) {
             $pedidoValido = false;
             break;
         }
 
-        $subtotal = $carta[$id]["centimos"] * $cantidad;
+        $subtotal = $productos[$id]["centimos"] * $cantidad;
         $totalPedido += $subtotal;
-        $lineasPedido[] = sprintf("- %d × %s (%s €)", $cantidad, $carta[$id]["nombre"], number_format($subtotal / 100, 2, ",", "."));
+        $lineasPedido[] = sprintf("- %d × %s (%s €)", $cantidad, $productos[$id]["nombre"], number_format($subtotal / 100, 2, ",", "."));
     }
 
     if (!$pedidoValido) {

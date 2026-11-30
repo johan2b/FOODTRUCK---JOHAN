@@ -2,6 +2,10 @@
 // Precios y nombres de App/config/carta.php: el controlador del pedido usa el mismo catálogo.
 $carta = require app_path("config/carta.php");
 $euros = fn(int $centimos): string => number_format($centimos / 100, 2, ",", ".") . " €";
+// Menús (papas + bebida por un suplemento): App/config/menu.php. Cada opción es
+// otra línea del carrito, con id "<hamburguesa>--menu-<opción>".
+$menu = require app_path("config/menu.php");
+$valor = fn(int $centimos): string => number_format($centimos / 100, 2, ".", "");
 // Karta (euskera): cada hamburguesa se pinta con artProducto01. Su foto está en
 // public/assets/img/views/burgers/<slug>.webp y "dibujo" es su texto alternativo.
 $hamburguesas = [
@@ -162,17 +166,117 @@ $hamburguesas = [
                                                 <data value="<?= e($hamburguesa["valor"]) ?>"><?= e($hamburguesa["precio"]) ?></data>
                                             </p>
                                         </div>
-                                        <button
-                                            class="artProducto01__boton"
-                                            type="button"
-                                            data-carrito-anadir
+                                        <!-- moduloCarrito01: "Añadir" y, ya en el carrito, el selector − cantidad +. -->
+                                        <div
+                                            class="artProducto01__compra"
+                                            data-carrito-producto
                                             data-carrito-id="<?= e($hamburguesa["slug"]) ?>"
                                             data-carrito-nombre="<?= e($hamburguesa["nombre"]) ?>"
                                             data-carrito-precio="<?= e($hamburguesa["valor"]) ?>"
-                                            aria-label="<?= e(sprintf("Gehitu %s saskira", $hamburguesa["nombre"])) ?>"
                                         >
-                                            Gehitu <span aria-hidden="true">★</span>
-                                        </button>
+                                            <button
+                                                class="artProducto01__boton"
+                                                type="button"
+                                                data-carrito-anadir
+                                                aria-label="<?= e(sprintf("Gehitu %s saskira", $hamburguesa["nombre"])) ?>"
+                                            >
+                                                Gehitu <span aria-hidden="true">★</span>
+                                            </button>
+                                            <div
+                                                class="artProducto01__cantidad"
+                                                role="group"
+                                                aria-label="<?= e(sprintf("%s saskian: kopurua", $hamburguesa["nombre"])) ?>"
+                                                data-carrito-selector
+                                                hidden
+                                            >
+                                                <button
+                                                    class="artProducto01__control"
+                                                    type="button"
+                                                    data-carrito-menos
+                                                    aria-label="<?= e(sprintf("Kendu %s bat", $hamburguesa["nombre"])) ?>"
+                                                >
+                                                    −
+                                                </button>
+                                                <output class="artProducto01__unidades" data-carrito-unidades aria-live="polite">0</output>
+                                                <button
+                                                    class="artProducto01__control"
+                                                    type="button"
+                                                    data-carrito-mas
+                                                    aria-label="<?= e(sprintf("Gehitu beste %s bat", $hamburguesa["nombre"])) ?>"
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Menú: _artProducto01.js despliega las opciones; cada una es otro producto del carrito. -->
+                                        <?php $menuId = "servicios-menu-" . $hamburguesa["slug"] . "-eu"; ?>
+                                        <div class="artProducto01__menu">
+                                            <button
+                                                class="artProducto01__menuBoton"
+                                                type="button"
+                                                aria-expanded="false"
+                                                aria-controls="<?= e($menuId) ?>"
+                                                aria-label="<?= e(sprintf("%s menua eskatu: patatak eta edaria %s gehiago", $hamburguesa["nombre"], $euros($menu["suplemento"]))) ?>"
+                                                data-artproducto01-menu
+                                            >
+                                                Menua eskatu <span class="artProducto01__menuSuplemento">+<?= e($euros($menu["suplemento"])) ?></span>
+                                            </button>
+                                            <div class="artProducto01__menuOpciones" id="<?= e($menuId) ?>" hidden>
+                                                <p class="artProducto01__menuTexto"><?= e(sprintf("%s patatekin eta edariarekin. Aukeratu edaria:", $hamburguesa["nombre"])) ?></p>
+                                                <?php foreach ($menu["opciones"] as $idOpcion => $opcion): ?>
+                                                    <?php
+                                                    $centimosMenu = $carta[$hamburguesa["slug"]]["centimos"] + $menu["suplemento"];
+                                                    $nombreMenu = sprintf($menu["nombre"]["eu"], $hamburguesa["nombre"], $opcion["eu"]);
+                                                    ?>
+                                                    <div
+                                                        class="artProducto01__compra artProducto01__compra--opcion"
+                                                        data-carrito-producto
+                                                        data-carrito-id="<?= e($hamburguesa["slug"] . "--menu-" . $idOpcion) ?>"
+                                                        data-carrito-nombre="<?= e($nombreMenu) ?>"
+                                                        data-carrito-precio="<?= e($valor($centimosMenu)) ?>"
+                                                    >
+                                                        <p class="artProducto01__opcion">
+                                                            <span class="artProducto01__opcionNombre"><?= e(ucfirst($opcion["eu"])) ?></span>
+                                                            <data class="artProducto01__opcionPrecio" value="<?= e($valor($centimosMenu)) ?>"><?= e($euros($centimosMenu)) ?></data>
+                                                        </p>
+                                                        <button
+                                                            class="artProducto01__boton artProducto01__boton--opcion"
+                                                            type="button"
+                                                            data-carrito-anadir
+                                                            aria-label="<?= e(sprintf("Gehitu %s saskira", $nombreMenu)) ?>"
+                                                        >
+                                                            Gehitu
+                                                        </button>
+                                                        <div
+                                                            class="artProducto01__cantidad artProducto01__cantidad--opcion"
+                                                            role="group"
+                                                            aria-label="<?= e(sprintf("%s saskian: kopurua", $nombreMenu)) ?>"
+                                                            data-carrito-selector
+                                                            hidden
+                                                        >
+                                                            <button
+                                                                class="artProducto01__control"
+                                                                type="button"
+                                                                data-carrito-menos
+                                                                aria-label="<?= e(sprintf("Kendu %s bat", $nombreMenu)) ?>"
+                                                            >
+                                                                −
+                                                            </button>
+                                                            <output class="artProducto01__unidades" data-carrito-unidades aria-live="polite">0</output>
+                                                            <button
+                                                                class="artProducto01__control"
+                                                                type="button"
+                                                                data-carrito-mas
+                                                                aria-label="<?= e(sprintf("Gehitu beste %s bat", $nombreMenu)) ?>"
+                                                            >
+                                                                +
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </article>

@@ -5,6 +5,8 @@
 // Ficha de producto: cabecera oscura con número, etiqueta y dibujo; cuerpo
 // crema con nombre, descripción, ingredientes y un pie con la fianza y el precio. La sombra roja
 // desplazada da el aspecto de cartel impreso.
+// Pie de compra: __compra (botón "Añadir" o selector __cantidad, moduloCarrito01)
+// y __menu (botón "Pedir menú" con __menuOpciones, _artProducto01.js).
 
 .artProducto01 {
     display: flex;
@@ -224,6 +226,208 @@
         &.is-anadido {
             background-color: w.$rojo;
         }
+
+        // [hidden] debe ganar: moduloCarrito01 oculta el botón cuando el
+        // producto ya está en el carrito y muestra __cantidad.
+        &[hidden] {
+            display: none;
+        }
+
+        // Botón compacto de cada opción del menú.
+        &--opcion {
+            padding: 0.6rem 0.9rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+        }
+    }
+
+    // Producto que se añade al carrito (data-carrito-producto): el botón o, si
+    // ya está en el carrito, el selector − cantidad +.
+    &__compra {
+        display: flex;
+        flex-direction: column;
+
+        // Opción del menú: nombre y precio a la izquierda, acción a la derecha.
+        &--opcion {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-top: 1px dashed w.$tintaSuave;
+        }
+    }
+
+    // Selector de cantidad: mismo alto que el botón al que sustituye.
+    &__cantidad {
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        border: 3px solid w.$fondo;
+        background-color: w.$crema;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &--opcion {
+            flex: 0 0 auto;
+            border-width: 2px;
+
+            .artProducto01__control {
+                width: 2.2rem;
+                font-size: 1.1rem;
+            }
+
+            .artProducto01__unidades {
+                min-width: 2rem;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    &__control {
+        flex: 0 0 auto;
+        width: 3.2rem;
+        border: 0;
+        background-color: w.$fondo;
+        color: w.$crema;
+        font-family: w.$fuenteTexto;
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 200ms ease;
+
+        &:hover:not(:disabled) {
+            background-color: w.$rojo;
+        }
+
+        &:focus-visible {
+            outline: 3px solid w.$rojo;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    &__unidades {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem 0.5rem;
+        color: w.$tinta;
+        font-family: w.$fuenteTitulo;
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    // Menú: botón secundario bajo "Añadir" y opciones desplegables.
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        margin-top: -0.5rem;
+    }
+
+    &__menuBoton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.8rem 1.2rem;
+        border: 2px solid w.$fondo;
+        background-color: transparent;
+        color: w.$tinta;
+        font-family: w.$fuenteTexto;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+            background-color 200ms ease,
+            color 200ms ease;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            background-color: w.$fondo;
+            color: w.$crema;
+        }
+
+        &:focus-visible {
+            outline: 3px solid w.$rojo;
+            outline-offset: 3px;
+        }
+
+        // Flecha que gira al desplegar.
+        &::after {
+            content: "▾";
+            font-size: 0.9rem;
+            transition: rotate 200ms ease;
+        }
+
+        &[aria-expanded="true"]::after {
+            rotate: 180deg;
+        }
+    }
+
+    // El estilo global de span impone otro color y otra fuente.
+    &__menuSuplemento {
+        color: w.$rojoClaro;
+        font: inherit;
+        letter-spacing: 0.06em;
+    }
+
+    &__menuBoton:hover &__menuSuplemento,
+    &__menuBoton[aria-expanded="true"] &__menuSuplemento {
+        color: w.$crema;
+    }
+
+    &__menuOpciones {
+        display: flex;
+        flex-direction: column;
+        padding: 0.8rem 1rem 0.4rem;
+        border: 2px solid w.$fondo;
+        border-top: 0;
+        text-align: left;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__menuTexto {
+        padding-bottom: 0.6rem;
+        color: w.$tintaSuave;
+        font-family: w.$fuenteCursiva;
+        font-size: 0.9rem;
+        font-style: italic;
+        line-height: 1.35;
+    }
+
+    &__opcion {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        min-width: 0;
+    }
+
+    &__opcionNombre {
+        color: w.$tinta;
+        font-family: w.$fuenteTexto;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    &__opcionPrecio {
+        color: w.$rojoClaro;
+        font-family: w.$fuenteTitulo;
+        font-size: 1.1rem;
+        line-height: 1.1;
     }
 
     &__precio {

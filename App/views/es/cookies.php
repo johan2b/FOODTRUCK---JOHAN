@@ -293,7 +293,7 @@
                                             <td><code>elForajido.carrito</code></td>
                                             <td>Web actual</td>
                                             <td>Guarda las hamburguesas de tu carrito mientras navegas.</td>
-                                            <td>Hasta que vacíes el carrito o borres los datos del navegador</td>
+                                            <td>1 día desde el último cambio en el carrito (o hasta que lo vacíes)</td>
                                             <td>No</td>
                                         </tr>
                                     </tbody>

@@ -1,5 +1,9 @@
 // moduloCarrito01: carrito de hamburguesas para llevar.
-// - Escucha los botones [data-carrito-anadir] (con data-carrito-id, -nombre y -precio).
+// - Cada producto de la página es un [data-carrito-producto] (con data-carrito-id,
+//   -nombre y -precio) con un botón [data-carrito-anadir] y, opcionalmente, un
+//   selector [data-carrito-selector] (− cantidad +) que sustituye al botón
+//   mientras el producto está en el carrito.
+// - Los menús son líneas propias: "<hamburguesa>--menu-<bebida>" (App/config/menu.php).
 // - Guarda las líneas en localStorage para conservarlas entre páginas y pestañas.
 // - Panel <dialog> con cantidades (+, −, eliminar) y total.
 // - Cada línea muestra la miniatura de su hamburguesa clonando <template data-carrito-dibujo="id">.
@@ -10,10 +14,22 @@
 
 const CLAVE = "elForajido.carrito";
 const MAXIMO = 20;
+// El carrito guardado caduca un día después del último cambio (localStorage no
+// caduca solo). Se guarda como { caduca: <ms>, lineas: [...] }.
+const DURACION = 24 * 60 * 60 * 1000;
 
 function leer() {
     try {
-        const datos = JSON.parse(window.localStorage.getItem(CLAVE) ?? "[]");
+        const guardado = JSON.parse(window.localStorage.getItem(CLAVE) ?? "null");
+        // Sin fecha (formato antiguo) o caducado: se descarta.
+        const vigente = guardado && Number.isFinite(guardado.caduca) && guardado.caduca > Date.now();
+
+        if (!vigente) {
+            window.localStorage.removeItem(CLAVE);
+            return [];
+        }
+
+        const datos = guardado.lineas;
         return Array.isArray(datos)
             ? datos.filter(
                   (l) =>
@@ -33,13 +49,30 @@ function leer() {
 
 function guardar(lineas) {
     try {
-        window.localStorage.setItem(CLAVE, JSON.stringify(lineas));
+        if (lineas.length === 0) {
+            window.localStorage.removeItem(CLAVE);
+        } else {
+            window.localStorage.setItem(CLAVE, JSON.stringify({ caduca: Date.now() + DURACION, lineas }));
+        }
     } catch {
         // Sin almacenamiento (modo privado estricto): el carrito vive solo en esta página.
     }
 }
 
 const rellenar = (plantilla, valor) => plantilla.replace("%s", valor);
+
+// "forajido--menu-agua" → "forajido": la miniatura es la de la hamburguesa.
+const hamburguesaDe = (id) => id.split("--")[0];
+
+// Datos del producto: del contenedor [data-carrito-producto] o del propio botón.
+const datosProducto = (elemento) => {
+    const origen = elemento.closest("[data-carrito-producto]") ?? elemento;
+    const precio = Number.parseFloat(origen.dataset.carritoPrecio);
+
+    return origen.dataset.carritoId && Number.isFinite(precio)
+        ? { id: origen.dataset.carritoId, nombre: origen.dataset.carritoNombre ?? "", precio }
+        : null;
+};
 
 export function moduloCarrito01(root = document) {
     const carrito = root.querySelector("[data-carrito]");
@@ -117,7 +150,7 @@ export function moduloCarrito01(root = document) {
             ...lineas.map((linea) => {
                 const item = plantilla.content.firstElementChild.cloneNode(true);
                 item.dataset.id = linea.id;
-                const dibujo = carrito.querySelector(`[data-carrito-dibujo="${CSS.escape(linea.id)}"]`);
+                const dibujo = carrito.querySelector(`[data-carrito-dibujo="${CSS.escape(hamburguesaDe(linea.id))}"]`);
                 if (dibujo) {
                     item.querySelector('[data-campo="miniatura"]').append(dibujo.content.cloneNode(true));
                 }
@@ -144,6 +177,39 @@ export function moduloCarrito01(root = document) {
         );
 
         pintarResumen();
+        pintarProductos();
+    };
+
+    // Productos de la página: botón "Añadir" si no está en el carrito; si está,
+    // el selector con su cantidad.
+    const productos = [...document.querySelectorAll("[data-carrito-producto]")];
+
+    const pintarProductos = () => {
+        productos.forEach((producto) => {
+            const selector = producto.querySelector("[data-carrito-selector]");
+
+            if (!selector) {
+                return;
+            }
+
+            const cantidad = lineas.find((l) => l.id === producto.dataset.carritoId)?.cantidad ?? 0;
+            producto.querySelector("[data-carrito-anadir]").hidden = cantidad > 0;
+            selector.hidden = cantidad === 0;
+            selector.querySelector("[data-carrito-unidades]").textContent = String(cantidad);
+            selector.querySelector("[data-carrito-mas]").disabled = cantidad >= MAXIMO;
+        });
+    };
+
+    const cambiarCantidad = (id, diferencia) => {
+        const linea = lineas.find((l) => l.id === id);
+
+        if (!linea) {
+            return;
+        }
+
+        linea.cantidad = Math.min(linea.cantidad + diferencia, MAXIMO);
+        lineas = lineas.filter((l) => l.cantidad > 0);
+        actualizar();
     };
 
     const actualizar = () => {
@@ -178,15 +244,37 @@ export function moduloCarrito01(root = document) {
     // Botones "Añadir" de la página
     document.querySelectorAll("[data-carrito-anadir]").forEach((boton) => {
         boton.addEventListener("click", () => {
-            const precio = Number.parseFloat(boton.dataset.carritoPrecio);
+            const producto = datosProducto(boton);
 
-            if (!boton.dataset.carritoId || !Number.isFinite(precio)) {
+            if (!producto) {
                 return;
             }
 
-            anadir({ id: boton.dataset.carritoId, nombre: boton.dataset.carritoNombre ?? "", precio });
+            anadir(producto);
             boton.classList.add("is-anadido");
             window.setTimeout(() => boton.classList.remove("is-anadido"), 900);
+
+            // El botón se oculta: el foco pasa al "+" del selector.
+            if (boton.hidden) {
+                boton.closest("[data-carrito-producto]")?.querySelector("[data-carrito-mas]")?.focus();
+            }
+        });
+    });
+
+    // Selectores − / + de la página
+    productos.forEach((producto) => {
+        producto.querySelector("[data-carrito-mas]")?.addEventListener("click", () => {
+            cambiarCantidad(producto.dataset.carritoId, 1);
+        });
+
+        producto.querySelector("[data-carrito-menos]")?.addEventListener("click", () => {
+            cambiarCantidad(producto.dataset.carritoId, -1);
+
+            // Al llegar a 0 vuelve el botón "Añadir": el foco pasa a él.
+            const boton = producto.querySelector("[data-carrito-anadir]");
+            if (!boton.hidden) {
+                boton.focus();
+            }
         });
     });
 

@@ -293,7 +293,7 @@
                                             <td><code>elForajido.carrito</code></td>
                                             <td>Uneko webgunea</td>
                                             <td>Zure saskiko hanburgesak gordetzen ditu nabigatzen duzun bitartean.</td>
-                                            <td>Saskia hustu edo nabigatzailearen datuak ezabatu arte</td>
+                                            <td>Egun 1 saskiko azken aldaketatik (edo hustu arte)</td>
                                             <td>Ez</td>
                                         </tr>
                                     </tbody>

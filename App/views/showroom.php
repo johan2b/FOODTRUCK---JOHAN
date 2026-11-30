@@ -1427,17 +1427,106 @@
                                 </div>
                                 <p class="artProducto01__precio"><data value="10.50">10,50 €</data></p>
                             </div>
-                            <button
-                                class="artProducto01__boton"
-                                type="button"
-                                data-carrito-anadir
+                            <div
+                                class="artProducto01__compra"
+                                data-carrito-producto
                                 data-carrito-id="forajido"
                                 data-carrito-nombre="El Forajido"
                                 data-carrito-precio="10.50"
-                                aria-label="Añadir El Forajido al carrito"
                             >
-                                Añadir <span aria-hidden="true">★</span>
-                            </button>
+                                <button class="artProducto01__boton" type="button" data-carrito-anadir aria-label="Añadir El Forajido al carrito">
+                                    Añadir <span aria-hidden="true">★</span>
+                                </button>
+                                <div
+                                    class="artProducto01__cantidad"
+                                    role="group"
+                                    aria-label="Cantidad de El Forajido en el carrito"
+                                    data-carrito-selector
+                                    hidden
+                                >
+                                    <button class="artProducto01__control" type="button" data-carrito-menos aria-label="Quitar una El Forajido">−</button>
+                                    <output class="artProducto01__unidades" data-carrito-unidades aria-live="polite">0</output>
+                                    <button class="artProducto01__control" type="button" data-carrito-mas aria-label="Añadir otra El Forajido">+</button>
+                                </div>
+                            </div>
+
+                            <div class="artProducto01__menu">
+                                <button
+                                    class="artProducto01__menuBoton"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="artProducto01-forajido-menu"
+                                    aria-label="Pedir menú de El Forajido: papas y bebida por 4,00 € más"
+                                    data-artproducto01-menu
+                                >
+                                    Pedir menú <span class="artProducto01__menuSuplemento">+4,00 €</span>
+                                </button>
+                                <div class="artProducto01__menuOpciones" id="artProducto01-forajido-menu" hidden>
+                                    <p class="artProducto01__menuTexto">El Forajido con papas y bebida. Elige la bebida:</p>
+                                    <div
+                                        class="artProducto01__compra artProducto01__compra--opcion"
+                                        data-carrito-producto
+                                        data-carrito-id="forajido--menu-refresco"
+                                        data-carrito-nombre="Menú El Forajido (papas + refresco)"
+                                        data-carrito-precio="14.50"
+                                    >
+                                        <p class="artProducto01__opcion">
+                                            <span class="artProducto01__opcionNombre">Papas + refresco</span>
+                                            <data class="artProducto01__opcionPrecio" value="14.50">14,50 €</data>
+                                        </p>
+                                        <button
+                                            class="artProducto01__boton artProducto01__boton--opcion"
+                                            type="button"
+                                            data-carrito-anadir
+                                            aria-label="Añadir Menú El Forajido (papas + refresco) al carrito"
+                                        >
+                                            Añadir
+                                        </button>
+                                        <div
+                                            class="artProducto01__cantidad artProducto01__cantidad--opcion"
+                                            role="group"
+                                            aria-label="Cantidad de Menú El Forajido (papas + refresco) en el carrito"
+                                            data-carrito-selector
+                                            hidden
+                                        >
+                                            <button class="artProducto01__control" type="button" data-carrito-menos aria-label="Quitar uno">−</button>
+                                            <output class="artProducto01__unidades" data-carrito-unidades aria-live="polite">0</output>
+                                            <button class="artProducto01__control" type="button" data-carrito-mas aria-label="Añadir otro">+</button>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="artProducto01__compra artProducto01__compra--opcion"
+                                        data-carrito-producto
+                                        data-carrito-id="forajido--menu-agua"
+                                        data-carrito-nombre="Menú El Forajido (papas + agua)"
+                                        data-carrito-precio="14.50"
+                                    >
+                                        <p class="artProducto01__opcion">
+                                            <span class="artProducto01__opcionNombre">Papas + agua</span>
+                                            <data class="artProducto01__opcionPrecio" value="14.50">14,50 €</data>
+                                        </p>
+                                        <button
+                                            class="artProducto01__boton artProducto01__boton--opcion"
+                                            type="button"
+                                            data-carrito-anadir
+                                            aria-label="Añadir Menú El Forajido (papas + agua) al carrito"
+                                        >
+                                            Añadir
+                                        </button>
+                                        <div
+                                            class="artProducto01__cantidad artProducto01__cantidad--opcion"
+                                            role="group"
+                                            aria-label="Cantidad de Menú El Forajido (papas + agua) en el carrito"
+                                            data-carrito-selector
+                                            hidden
+                                        >
+                                            <button class="artProducto01__control" type="button" data-carrito-menos aria-label="Quitar uno">−</button>
+                                            <output class="artProducto01__unidades" data-carrito-unidades aria-live="polite">0</output>
+                                            <button class="artProducto01__control" type="button" data-carrito-mas aria-label="Añadir otro">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </article>
