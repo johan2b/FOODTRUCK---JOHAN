@@ -100,6 +100,21 @@
                                         />
                                     </div>
 
+                                    <div class="artForm02-bis__campo artForm02-bis__campo--ancho">
+                                        <label class="artForm02-bis__etiqueta" for="direccionAjax">Dirección de entrega</label>
+                                        <input
+                                            class="artForm02-bis__control"
+                                            type="text"
+                                            id="direccionAjax"
+                                            name="direccion"
+                                            placeholder="Calle del Saloon 7, 2.º izq., Tombstone"
+                                            minlength="5"
+                                            maxlength="120"
+                                            autocomplete="street-address"
+                                            required
+                                        />
+                                    </div>
+
                                     <!-- Resumen del carrito: moduloCarrito01 lo muestra si hay hamburguesas en el carrito. -->
                                     <div class="artForm02-bis__pedido artForm02-bis__campo--ancho" data-carrito-resumen hidden>
                                         <p class="artForm02-bis__etiqueta">Tu carrito</p>

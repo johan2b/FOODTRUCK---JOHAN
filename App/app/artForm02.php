@@ -13,6 +13,7 @@ require_once $basePath . "/App/config/helpers.php";
 // 1. Recoger los datos enviados por el formulario.
 $nombre = trim((string) ($_POST["nombre"] ?? ""));
 $telefono = trim((string) ($_POST["telefono"] ?? ""));
+$direccion = trim((string) ($_POST["direccion"] ?? ""));
 $email = trim((string) ($_POST["email"] ?? ""));
 $mensaje = trim((string) ($_POST["mensaje"] ?? ""));
 // Formulario de pedidos (tipo=pedido): no pide correo ni fecha y, al no haber
@@ -40,6 +41,9 @@ $copys = [
         "nombre_vacio" => "Debes rellenar el campo nombre.",
         "nombre_longitud" => "El nombre debe tener entre 3 y 40 caracteres.",
         "telefono_vacio" => "Debes rellenar el campo teléfono.",
+        "direccion_vacia" => "Debes indicar la dirección de entrega.",
+        "direccion_longitud" => "La dirección debe tener entre 5 y 120 caracteres.",
+        "etiqueta_direccion" => "Dirección de entrega",
         "email_vacio" => "Debes indicar el correo electrónico.",
         "email_invalido" => "El correo electrónico no tiene un formato válido.",
         "mensaje_vacio" => "El mensaje no puede quedar vacío.",
@@ -91,6 +95,9 @@ $copys = [
         "nombre_vacio" => "Izena bete behar duzu.",
         "nombre_longitud" => "Izenak 3 eta 40 karaktere artean izan behar ditu.",
         "telefono_vacio" => "Telefonoaren eremua bete behar duzu.",
+        "direccion_vacia" => "Entrega-helbidea adierazi behar duzu.",
+        "direccion_longitud" => "Helbideak 5 eta 120 karaktere artean izan behar ditu.",
+        "etiqueta_direccion" => "Entrega-helbidea",
         "email_vacio" => "Helbide elektronikoa adierazi behar duzu.",
         "email_invalido" => "Helbide elektronikoaren formatua ez da zuzena.",
         "mensaje_vacio" => "Mezua ezin da hutsik utzi.",
@@ -168,7 +175,18 @@ if ($esPedido) {
     // El pedido no pide correo ni fecha: si llegan, se descartan.
     $email = "";
     $fechaEvento = "";
+
+    if (comprobarVacio($direccion)) {
+        enviarRespuestaAsincrona($copy["direccion_vacia"], true, "direccion");
+    }
+
+    if (comprobarCaracteres($direccion, 5, 120)) {
+        enviarRespuestaAsincrona($copy["direccion_longitud"], true, "direccion");
+    }
 } else {
+    // La dirección solo se pide en los pedidos.
+    $direccion = "";
+
     if (comprobarVacio($email)) {
         enviarRespuestaAsincrona($copy["email_vacio"], true, "email");
     }
@@ -210,6 +228,10 @@ if ($fechaEvento !== "") {
 
 // Los datos opcionales se anteponen al mensaje que reciben los correos y la BBDD.
 $detallesEvento = [];
+
+if ($direccion !== "") {
+    $detallesEvento[] = $copy["etiqueta_direccion"] . ": " . $direccion;
+}
 
 if ($motivo !== "") {
     $detallesEvento[] = $copy["etiqueta_motivo"] . ": " . $motivos[$motivo];
