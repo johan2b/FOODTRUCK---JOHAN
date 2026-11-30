@@ -1,0 +1,85 @@
+@use "western" as w;
+
+// moduloDisparo01: agujeros de bala en un objetivo (p. ej. artCartel01) y
+// marcas de impacto en la pared de detrás (la raíz). Comportamiento y marcado
+// en _moduloDisparo01.js.
+//
+// Piezas:
+// - .moduloDisparo01: la pared. Contiene las marcas (canvas creado por el JS).
+// - __soporte: contenedor del objetivo; lleva la sombra como drop-shadow, que
+//   sí respeta los agujeros. La máscara del objetivo recortaría su box-shadow.
+// - __objetivo: lo que recibe los disparos. --tocado aplica la máscara con los
+//   agujeros. __soporte--golpe es la sacudida de cada impacto.
+// - __lienzo: canvas del objetivo (bordes quemados); recibe clics y teclado.
+// - __marcas: canvas de la pared, detrás de todo el contenido de la raíz.
+
+.moduloDisparo01 {
+    position: relative;
+    isolation: isolate;
+
+    &__marcas {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    &__soporte {
+        filter: drop-shadow(0 1.2rem 1.4rem rgba(0, 0, 0, 0.55));
+    }
+
+    &__objetivo {
+        // La sombra la pone __soporte.
+        box-shadow: none;
+        cursor: crosshair;
+
+        &--tocado {
+            -webkit-mask-image: var(--disparo01-mascara);
+            mask-image: var(--disparo01-mascara);
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+    }
+
+    // Cubre la caja de borde del objetivo (inset -1px por su borde de 1px), así
+    // sus coordenadas coinciden con las de la máscara.
+    &__lienzo {
+        position: absolute;
+        inset: -1px;
+        z-index: 2;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        cursor: crosshair;
+
+        &:focus-visible {
+            outline: 3px dashed w.$rojo;
+            outline-offset: 4px;
+        }
+    }
+}
+
+// Sacudida del impacto. Va en __soporte para no reiniciar ni pisar las
+// animaciones del objetivo (el balanceo de artCartel01, moduloAnimar01).
+@media (prefers-reduced-motion: no-preference) {
+    .moduloDisparo01__soporte--golpe {
+        animation: moduloDisparo01-golpe 220ms ease-out;
+    }
+}
+
+@keyframes moduloDisparo01-golpe {
+    0% {
+        scale: 1;
+    }
+
+    30% {
+        scale: 0.975;
+    }
+
+    100% {
+        scale: 1;
+    }
+}

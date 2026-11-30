@@ -1980,6 +1980,24 @@
                     </div>
                 </div>
             </section>
+            <section aria-labelledby="showroom-moduloDisparo01-title">
+                <h2 id="showroom-moduloDisparo01-title">moduloDisparo01</h2>
+
+                <!-- moduloDisparo01: clic (o Intro/Espacio) en el cartel = agujero de bala; la marca queda en la pared (raíz). -->
+                <div class="header01-bis moduloDisparo01" data-disparo01-etiqueta="Disparar al cartel">
+                    <div class="header01-bis__inner">
+                        <div class="header01-bis__media moduloDisparo01__soporte">
+                            <div class="artCartel01 moduloDisparo01__objetivo">
+                                <p class="artCartel01__titulo">Se busca</p>
+                                <p class="artCartel01__lema">Lorem ipsum</p>
+                                <p class="artCartel01__nombre">“Matrix ipsum”</p>
+                                <p class="artCartel01__recompensa">— Recompensa —</p>
+                                <p class="artCartel01__precio"><data value="10.50">10,50 €</data></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <section aria-labelledby="showroom-artLegal01-title">
                 <h2 id="showroom-artLegal01-title">Recurso artLegal01</h2>
 

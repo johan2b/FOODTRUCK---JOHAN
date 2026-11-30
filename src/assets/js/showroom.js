@@ -11,6 +11,7 @@ import { artHistoria01 } from "./resources/_artHistoria01.js";
 import { moduloCarrito01 } from "./resources/_moduloCarrito01.js";
 import { moduloAnimar01 } from "./resources/_moduloAnimar01.js";
 import { artLegal01 } from "./resources/_artLegal01.js";
+import { moduloDisparo01 } from "./resources/_moduloDisparo01.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     artAcordeon01();
@@ -19,5 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
     artHistoria01();
     moduloCarrito01();
     artLegal01();
+    moduloDisparo01();
     moduloAnimar01();
 });

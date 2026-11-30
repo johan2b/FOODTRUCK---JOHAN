@@ -37,7 +37,8 @@
     <body>
         <?php require app_path("includes/eu/nav02.php"); ?>
 
-        <header class="header01-bis">
+        <!-- moduloDisparo01: el hero es la pared y el cartel, el objetivo. Primer disparo solo a los 3 s. -->
+        <header class="header01-bis moduloDisparo01" data-disparo01-auto="3000" data-disparo01-etiqueta="Tiro egin kartelari">
             <div class="header01-bis__inner">
                 <div class="header01-bis__content">
                     <p class="header01-bis__eyebrow">
@@ -56,8 +57,8 @@
                     </div>
                 </div>
 
-                <div class="header01-bis__media">
-                    <div class="artCartel01">
+                <div class="header01-bis__media moduloDisparo01__soporte">
+                    <div class="artCartel01 moduloDisparo01__objetivo">
                         <p class="artCartel01__titulo">Bilatzen da</p>
                         <p class="artCartel01__lema">Bizirik eta mamitsu</p>
                         <div class="artCartel01__marco">
