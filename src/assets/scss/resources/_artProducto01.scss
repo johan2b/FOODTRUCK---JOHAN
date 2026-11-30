@@ -327,10 +327,31 @@
     }
 
     // Menú: botón secundario bajo "Añadir" y opciones desplegables.
+    // Separador "ó" entre pedir la hamburguesa sola y pedir el menú: la letra en
+    // el centro de una línea horizontal.
+    &__separador {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-block: -0.5rem;
+        color: w.$tintaSuave;
+        font-family: w.$fuenteCursiva;
+        font-size: 1.1rem;
+        font-style: italic;
+        line-height: 1;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 1 1 auto;
+            height: 2px;
+            background-color: w.$tinta;
+        }
+    }
+
     &__menu {
         display: flex;
         flex-direction: column;
-        margin-top: -0.5rem;
     }
 
     &__menuBoton {

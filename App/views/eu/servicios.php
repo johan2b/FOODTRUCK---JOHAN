@@ -178,9 +178,9 @@ $hamburguesas = [
                                                 class="artProducto01__boton"
                                                 type="button"
                                                 data-carrito-anadir
-                                                aria-label="<?= e(sprintf("Gehitu %s saskira", $hamburguesa["nombre"])) ?>"
+                                                aria-label="<?= e(sprintf("Hanburgesa eskatu: %s", $hamburguesa["nombre"])) ?>"
                                             >
-                                                Gehitu <span aria-hidden="true">★</span>
+                                                Hanburgesa eskatu <span aria-hidden="true">★</span>
                                             </button>
                                             <div
                                                 class="artProducto01__cantidad"
@@ -208,6 +208,9 @@ $hamburguesas = [
                                                 </button>
                                             </div>
                                         </div>
+
+                                        <!-- Separador entre pedir la hamburguesa sola o en menú. -->
+                                        <p class="artProducto01__separador" aria-hidden="true">edo</p>
 
                                         <!-- Menú: _artProducto01.js despliega las opciones; cada una es otro producto del carrito. -->
                                         <?php $menuId = "servicios-menu-" . $hamburguesa["slug"] . "-eu"; ?>

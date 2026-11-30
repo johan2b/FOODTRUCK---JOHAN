@@ -1434,8 +1434,8 @@
                                 data-carrito-nombre="El Forajido"
                                 data-carrito-precio="10.50"
                             >
-                                <button class="artProducto01__boton" type="button" data-carrito-anadir aria-label="Añadir El Forajido al carrito">
-                                    Añadir <span aria-hidden="true">★</span>
+                                <button class="artProducto01__boton" type="button" data-carrito-anadir aria-label="Pedir hamburguesa El Forajido">
+                                    Pedir hamburguesa <span aria-hidden="true">★</span>
                                 </button>
                                 <div
                                     class="artProducto01__cantidad"
@@ -1449,6 +1449,8 @@
                                     <button class="artProducto01__control" type="button" data-carrito-mas aria-label="Añadir otra El Forajido">+</button>
                                 </div>
                             </div>
+
+                            <p class="artProducto01__separador" aria-hidden="true">ó</p>
 
                             <div class="artProducto01__menu">
                                 <button

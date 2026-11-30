@@ -123,6 +123,9 @@ $sucio: 0.75rem;
 
     &__contenido {
         width: min(100% - 2 * c.$padMin, 1320px);
+        // Centrado también cuando sect02-bis no es un <section> (la regla global
+        // de section es la que centra) como en las páginas legales.
+        margin-inline: auto;
         display: flex;
         flex-direction: column;
         gap: clamp(2rem, 4vw, 3rem);
