@@ -3,7 +3,8 @@
 // artCarta01
 // Tarjeta oscura de carta: ilustración con resplandor rojo, nombre del
 // producto, lema y precio. Admite cualquier dibujo en __imagen (por ejemplo,
-// moduloBurger01 con su modificador --oscuro).
+// moduloBurger01 con su modificador --oscuro) o una foto con
+// __imagen--foto + <img class="artCarta01__foto">.
 
 .artCarta01 {
     display: flex;
@@ -21,6 +22,20 @@
 
     &__imagen {
         width: 72%;
+    }
+
+    // Variante con fotografía: ocupa todo el ancho de la tarjeta, en 4:3.
+    &__imagen--foto {
+        width: 100%;
+    }
+
+    &__foto {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border: 1px solid w.$fondoBorde;
     }
 
     &__titulo {

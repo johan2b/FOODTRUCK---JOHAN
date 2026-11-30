@@ -136,8 +136,8 @@ $hamburguesas = [
                                             class="artProducto01__foto"
                                             src="<?= asset("assets/img/views/burgers/" . $hamburguesa["slug"] . ".webp") ?>"
                                             alt="<?= e($hamburguesa["dibujo"]) ?>"
-                                            width="800"
-                                            height="600"
+                                            width="500"
+                                            height="375"
                                             loading="lazy"
                                             decoding="async"
                                         />

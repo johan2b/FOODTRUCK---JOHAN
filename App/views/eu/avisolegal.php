@@ -81,7 +81,6 @@
                         <section class="artLegal01__apartado" aria-labelledby="aviso-legal-5-eu">
                             <h2 id="aviso-legal-5-eu" class="artLegal01__titulo">5. Jabetza intelektuala eta industriala</h2>
                             <p>Webgune honetako testuak, logotipoa, izen komertziala eta diseinua titularrarenak dira edo lizentziaz erabiltzen dira. Ezin dira erreproduzitu, banatu edo eraldatu baimenik gabe.</p>
-                            <p>Hanburgesen argazkiak Unsplash-ekoak dira, eta <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="artLegal01__oculto"> (fitxa berri batean irekitzen da)</span></a> lizentziaren arabera erabiltzen dira. Egileak proiektuaren iturrien fitxategian adierazten dira.</p>
                         </section>
 
                         <section class="artLegal01__apartado" aria-labelledby="aviso-legal-6-eu">

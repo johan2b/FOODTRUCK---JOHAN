@@ -41,7 +41,7 @@
             <div class="sect02-bis">
                 <div class="sect02-bis__contenido">
                     <div class="artLegal01">
-                        <p class="artLegal01__fecha">Azken eguneratzea: 2026ko azaroaren 26a</p>
+                        <p class="artLegal01__fecha">Azken eguneratzea: 2026ko azaroaren 30a</p>
 
                         <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-1-eu">
                             <h2 id="gestion-de-cookies-1-eu" class="artLegal01__titulo">1. Zer dira cookieak</h2>
@@ -49,43 +49,263 @@
                         </section>
 
                         <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-2-eu">
-                            <h2 id="gestion-de-cookies-2-eu" class="artLegal01__titulo">2. Zer erabiltzen dugun webgune honetan</h2>
+                            <h2 id="gestion-de-cookies-2-eu" class="artLegal01__titulo">2. Baimen-paneleko cookieak</h2>
+                            <p>Webgune honetako cookieen baimena cookieLAD bidez kudeatzen da (<a href="https://webda.eus/" target="_blank" rel="noopener noreferrer">webda.eus<span class="artLegal01__oculto"> (fitxa berri batean irekitzen da)</span></a>). Haren panelak bost kategoriatan biltzen ditu cookieak. Hau da kategoria bakoitzerako erakusten duen informazioa:</p>
+                            <h3 class="artLegal01__subtitulo">Beharrezko cookieak</h3>
+                            <p>Cookie hauek webgunearen oinarrizko funtzionamendua ahalbidetzen dute, hala nola nabigazioa, segurtasuna, eremu seguruetarako sarbidea eta lehentasunak gordetzea. Ez dute baimenik behar eta ezin dira desaktibatu.</p>
+                            <div class="artLegal01__tabla">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Cookiea</th>
+                                            <th scope="col">Hornitzailea</th>
+                                            <th scope="col">Helburua</th>
+                                            <th scope="col">Iraupena</th>
+                                            <th scope="col">Hirugarrenak</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>cookie_LAD</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Erabiltzailearen baimen-lehentasunak gordetzen ditu.</td>
+                                            <td>90 egun</td>
+                                            <td>Ez</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>PHPSESSID</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Erabiltzailearen saioa webgunean mantentzen du.</td>
+                                            <td>Saioa</td>
+                                            <td>Ez</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3 class="artLegal01__subtitulo">Pertsonalizazio-cookieak</h3>
+                            <p>Zure aukerak gogoratzeko balio dute, hala nola hizkuntza, eskualdea edo diseinua, esperientzia egokitua eskaintzeko. Webgunearen funtzionalitatea hobetzen dute, baina zure berariazko baimena behar dute.</p>
                             <div class="artLegal01__tabla">
                                 <table>
                                     <thead>
                                         <tr>
                                             <th scope="col">Izena</th>
-                                            <th scope="col">Mota</th>
-                                            <th scope="col">Zertarako balio duen</th>
-                                            <th scope="col">Titularra</th>
                                             <th scope="col">Iraupena</th>
+                                            <th scope="col">Deskribapena</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Cookieen hobespenak</td>
-                                            <td>Teknikoa, beharrezkoa</td>
-                                            <td>Cookieen panelean aukeratu duzuna gogoratzea.</td>
-                                            <td>cookieLAD (webda.eus)</td>
-                                            <td>Cookieen panelean adierazitakoa</td>
+                                            <td><code>cookie_custom</code></td>
+                                            <td>90 egun</td>
+                                            <td>Erabiltzailearen konfigurazio pertsonalizatua gordetzen du (hizkuntza, eskualdea...)</td>
                                         </tr>
                                         <tr>
-                                            <td><code>elForajido.carrito</code> (tokiko biltegiratzea)</td>
-                                            <td>Teknikoa, beharrezkoa</td>
-                                            <td>Zure saskiko hanburgesak gordetzea nabigatzen duzun bitartean.</td>
-                                            <td>Berezkoa</td>
-                                            <td>Saskia hustu edo nabigatzailearen datuak ezabatu arte</td>
+                                            <td><code>cookie_custom_lang</code></td>
+                                            <td>90 egun</td>
+                                            <td>Erabiltzaileak hautatutako hizkuntza</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <p>Cookie teknikoak beharrezkoak dira webguneak funtziona dezan, eta ez dute zure baimenik behar.</p>
-                            <p>Cookieen panelak pertsonalizazio-, analitika-, marketin- eta sare sozialen kategoriak ere baditu. Kategoria horietako cookieak onartzen badituzu bakarrik aktibatzen dira. Instagram eta TikTok-erako estekak esteka arruntak dira: ez dute sare horietako edukirik kargatzen webgune honetan.</p>
+                            <h3 class="artLegal01__subtitulo">Analitika-cookieak</h3>
+                            <p>Webgunearen erabilerari buruzko informazio anonimoa biltzen dute erabiltzaileek nola elkarreragiten duten ulertzeko eta edukia hobetzeko. Zure berariazko baimena ematen baduzu bakarrik aktibatzen dira.</p>
+                            <div class="artLegal01__tabla">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Cookiearen izena</th>
+                                            <th scope="col">Hornitzailea</th>
+                                            <th scope="col">Helburua</th>
+                                            <th scope="col">Iraupena</th>
+                                            <th scope="col">Hirugarrenak</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>cookie_analytics</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Analitika-cookieen onarpena gordetzen du.</td>
+                                            <td>90 egun</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>_ga</code></td>
+                                            <td>google.com</td>
+                                            <td>Erabiltzaileak modu bakarrean identifikatzen ditu analisi estatistikorako.</td>
+                                            <td>2 urte</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>_ga_*</code></td>
+                                            <td>google.com</td>
+                                            <td>Erabiltzailearen saioaren egoera mantentzen du GA4n.</td>
+                                            <td>2 urte</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>_gid</code></td>
+                                            <td>google.com</td>
+                                            <td>Egun berean erabiltzaileak bereizten ditu analisi estatistikorako.</td>
+                                            <td>24 ordu</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>_gat</code></td>
+                                            <td>google.com</td>
+                                            <td>Google Analytics zerbitzarietarako eskaera kopurua mugatzen du.</td>
+                                            <td>Minutu 1</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3 class="artLegal01__subtitulo">Marketin-cookieak</h3>
+                            <p>Cookie hauek zure nabigazio-portaeran oinarritutako iragarki pertsonalizatuak erakustea ahalbidetzen dute, webgune honetan eta beste batzuetan. Google Ads (SEM) kanpainen errendimendua neurtzeko ere erabiltzen dira, bisitak eta bihurketak esleituz eta publizitate-eraginkortasuna hobetuz. Cookie hauek zure berariazko baimena behar dute eta ez diote webgunearen funtzionamendu teknikoari eragiten.</p>
+                            <div class="artLegal01__tabla">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Cookiearen izena</th>
+                                            <th scope="col">Hornitzailea</th>
+                                            <th scope="col">Helburua</th>
+                                            <th scope="col">Iraupena</th>
+                                            <th scope="col">Hirugarrenak</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>cookie_marketing</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Publizitate-cookieen onarpena gordetzen du.</td>
+                                            <td>90 egun</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>IDE</code></td>
+                                            <td>doubleclick.net</td>
+                                            <td>Hirugarrenen webguneetan iragarki egokiak erakusteko eta haien eraginkortasuna neurtzeko erabiltzen da.</td>
+                                            <td>13 hilabete</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>test_cookie</code></td>
+                                            <td>doubleclick.net</td>
+                                            <td>Erabiltzailearen nabigatzaileak publizitatea erakusteko cookieak onartzen dituen egiaztatzen du.</td>
+                                            <td>15 minutu</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>_gcl_au</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Google Ads erabiltzen duten webguneetako publizitate-kanpainen eraginkortasuna neurtzeko erabiltzen da.</td>
+                                            <td>90 egun</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>ANID</code></td>
+                                            <td>google.com</td>
+                                            <td>Google-n eta webgune elkartuetan iragarki pertsonalizatuak erakusteko erabiltzen da.</td>
+                                            <td>13 hilabete</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>NID</code></td>
+                                            <td>google.com</td>
+                                            <td>Erabiltzailearen lehentasunak gordetzen ditu Google zerbitzuetako iragarkiak pertsonalizatzeko.</td>
+                                            <td>6 hilabete</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3 class="artLegal01__subtitulo">Cookie sozialak</h3>
+                            <p>YouTube, X edo Facebook bezalako plataformen funtzioak integratzen dituzte. Zure jarduera jarrai dezakete publizitate-helburuetarako, webgune honetatik kanpo ere. Aktibatzeko zure aurretiko baimena behar da.</p>
+                            <div class="artLegal01__tabla">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Cookiearen izena</th>
+                                            <th scope="col">Hornitzailea</th>
+                                            <th scope="col">Helburua</th>
+                                            <th scope="col">Iraupena</th>
+                                            <th scope="col">Hirugarrenak</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>cookie_social</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Publizitate-cookieen onarpena gordetzen du.</td>
+                                            <td>90 egun</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>VISITOR_INFO1_LIVE</code></td>
+                                            <td>youtube.com</td>
+                                            <td>Erabiltzailearen banda-zabalera estimatzen saiatzen da bideoaren kalitatea egokitzeko.</td>
+                                            <td>6 hilabete</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>YSC</code></td>
+                                            <td>youtube.com</td>
+                                            <td>ID bakarra erregistratzen du erabiltzaileak ikusitako bideoen estatistikak mantentzeko.</td>
+                                            <td>Saioa</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>PREF</code></td>
+                                            <td>youtube.com</td>
+                                            <td>Hizkuntza eta bideo-erreproduzitzailearen beste konfigurazio batzuk gordetzen ditu.</td>
+                                            <td>8 hilabete</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>CONSENT</code></td>
+                                            <td>youtube.com</td>
+                                            <td>Google zerbitzuetarako erabiltzailearen baimen-egoera erregistratzen du.</td>
+                                            <td>2 urte</td>
+                                            <td>Bai</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3 class="artLegal01__subtitulo">Zer sortzen den gaur webgune honetan</h3>
+                            <p>Kategoria guztiak onartzean, webgune honek zure aukera gordetzen duten berezko cookieak bakarrik sortzen ditu: <code>cookie_LAD</code>, <code>cookie_custom</code>, <code>cookie_custom_lang</code>, <code>cookie_analytics</code>, <code>cookie_marketing</code> eta <code>cookie_social</code>, guztiak 90 eguneko iraupenarekin. Aukerako kategoriak baztertzen badituzu, <code>cookie_LAD</code> bakarrik gordetzen da.</p>
+                            <p>Oraingoz webguneak ez du Google Analytics, Google Ads edo YouTube bideorik erabiltzen, ezta PHP saiorik irekitzen ere; beraz, zerbitzu horien cookieak (<code>_ga</code>, <code>IDE</code>, <code>YSC</code>, <code>PHPSESSID</code>…) ez dira sortzen. Etorkizunean gehitzen badira, zure baimenarekin bakarrik aktibatuko dira. Instagram eta TikTok-erako estekak esteka arruntak dira: ez dute sare horietako edukirik kargatzen webgune honetan.</p>
                         </section>
 
                         <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-3-eu">
-                            <h2 id="gestion-de-cookies-3-eu" class="artLegal01__titulo">3. Nola aldatu edo erretiratu zure baimena</h2>
-                            <p>Webgunean lehen aldiz sartzen zarenean, cookieen panela agertzen da; bertan, kategoria bakoitza onartu, baztertu edo aukeratu dezakezu. Zure aukera edozein unetan alda dezakezu panel horretatik bertatik.</p>
+                            <h2 id="gestion-de-cookies-3-eu" class="artLegal01__titulo">3. Nabigatzailearen tokiko biltegiratzea</h2>
+                            <div class="artLegal01__tabla">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Izena</th>
+                                            <th scope="col">Hornitzailea</th>
+                                            <th scope="col">Helburua</th>
+                                            <th scope="col">Iraupena</th>
+                                            <th scope="col">Hirugarrenak</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>elForajido.carrito</code></td>
+                                            <td>Uneko webgunea</td>
+                                            <td>Zure saskiko hanburgesak gordetzen ditu nabigatzen duzun bitartean.</td>
+                                            <td>Saskia hustu edo nabigatzailearen datuak ezabatu arte</td>
+                                            <td>Ez</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>Ez da cookie bat, nabigatzailearen tokiko biltegiratzea baizik. Teknikoa eta beharrezkoa da saskiak funtziona dezan; beraz, ez du zure baimenik behar. Ez da inoiz zerbitzarira bidaltzen, zuk eskaera bat bidaltzen duzunean izan ezik.</p>
+                        </section>
+
+                        <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-4-eu">
+                            <h2 id="gestion-de-cookies-4-eu" class="artLegal01__titulo">4. Nola aldatu edo erretiratu zure baimena</h2>
+                            <p>Webgunean lehen aldiz sartzen zarenean, cookieen panela agertzen da; bertan, kategoria bakoitza onartu, baztertu edo aukeratu dezakezu. Zure aukera edozein unetan alda dezakezu panel horretatik bertatik:</p>
+                            <p><button class="artLegal01__boton" type="button" data-artlegal01-cookies hidden>Konfiguratu cookieak</button></p>
                             <p>Cookieak zure nabigatzailearen ezarpenetatik ere ezaba edo blokea ditzakezu:</p>
                             <ul>
                                 <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener noreferrer">Google Chrome<span class="artLegal01__oculto"> (fitxa berri batean irekitzen da)</span></a></li>
@@ -96,8 +316,8 @@
                             <p>Tokiko biltegiratzea blokeatzen baduzu, saskiak ezin izango du zure eskaera orrien artean gorde.</p>
                         </section>
 
-                        <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-4-eu">
-                            <h2 id="gestion-de-cookies-4-eu" class="artLegal01__titulo">4. Informazio gehiago</h2>
+                        <section class="artLegal01__apartado" aria-labelledby="gestion-de-cookies-5-eu">
+                            <h2 id="gestion-de-cookies-5-eu" class="artLegal01__titulo">5. Informazio gehiago</h2>
                             <p>Cookieen bidez lortzen diren datu pertsonalak <a href="<?= url("/eu/pribatutasun-politika") ?>">pribatutasun-politikaren</a> arabera tratatzen dira. Edozein zalantza baduzu, idatzi iezaguzu <a href="mailto:hola@elforajido.es">hola@elforajido.es</a> helbidera.</p>
                         </section>
                     </div>

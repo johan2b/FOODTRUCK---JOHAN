@@ -8,7 +8,7 @@
                         <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2.5" />
                         <path
                             fill="currentColor"
-                            d="M30 17l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 38.72l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
+                            d="M30 15.79l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 37.51l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
                         />
                     </svg>
                     <span class="footer02__brandText">

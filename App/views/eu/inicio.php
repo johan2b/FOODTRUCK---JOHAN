@@ -142,22 +142,16 @@
 
                     <div class="sect02-bis__rejilla">
                         <article class="artCarta01" aria-labelledby="inicio-burger-diligencia-eu">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="La Diligencia hanburgesa: tipula-eraztunak, barbakoa saltsa eta okela"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa moduloBurger01__salsa--oscura"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__barbacoa"></span>
-                                        <span class="moduloBurger01__aros"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/diligencia.webp") ?>"
+                                    alt="La Diligencia hanburgesa: tipula-eraztunak, barbakoa saltsa eta okela"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-diligencia-eu" class="artCarta01__titulo">La Diligencia</h3>
                             <p class="artCarta01__lema">BBQ · Bourbon · Bacon</p>
@@ -165,23 +159,16 @@
                         </article>
 
                         <article class="artCarta01" aria-labelledby="inicio-burger-sheriff-eu">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="Sheriff Picante hanburgesa: letxuga, gazta, jalapeñoak, okela eta saltsa pikantea"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa moduloBurger01__salsa--picante"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__jalapenos"></span>
-                                        <span class="moduloBurger01__queso"></span>
-                                        <span class="moduloBurger01__lechuga"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/sheriff.webp") ?>"
+                                    alt="Sheriff Picante hanburgesa: letxuga, gazta, jalapeñoak, okela eta saltsa pikantea"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-sheriff-eu" class="artCarta01__titulo">Sheriff Picante</h3>
                             <p class="artCarta01__lema">Jalapeñoa · Chipotlea</p>
@@ -189,23 +176,16 @@
                         </article>
 
                         <article class="artCarta01" aria-labelledby="inicio-burger-fiebre-eu">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="Fiebre del Oro hanburgesa: arrautza, cheddar gazta, okela eta eztia"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__huevo"></span>
-                                        <span class="moduloBurger01__queso"></span>
-                                        <span class="moduloBurger01__yema"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/fiebre.webp") ?>"
+                                    alt="Fiebre del Oro hanburgesa: arrautza, cheddar gazta, okela eta eztia"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-fiebre-eu" class="artCarta01__titulo">Fiebre del Oro</h3>
                             <p class="artCarta01__lema">Cheddarra · Arrautza · Eztia</p>

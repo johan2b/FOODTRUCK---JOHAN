@@ -11,6 +11,7 @@
 // - __titulo: H2 del apartado. __subtitulo: H3 dentro de un apartado.
 // - __tabla: contenedor con desplazamiento horizontal para tablas anchas.
 // - __pendiente: dato que el titular debe completar antes de publicar.
+// - __boton: acción dentro del texto (reabrir el panel de cookies, con JS).
 // - __oculto: texto solo para lectores de pantalla.
 
 .artLegal01 {
@@ -161,6 +162,37 @@
         color: w.$tinta;
         font: inherit;
         font-weight: 700;
+    }
+
+    // Botón de acción dentro del texto (p. ej. reabrir el panel de cookies,
+    // _artLegal01.js). [hidden] debe ganar al display del botón.
+    &__boton {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.8rem 1.4rem;
+        border: 2px solid w.$tinta;
+        background-color: w.$rojo;
+        color: w.$crema;
+        font-family: w.$fuenteTexto;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 200ms ease;
+
+        &:hover {
+            background-color: w.$rojoHover;
+        }
+
+        &:focus-visible {
+            outline: 2px solid w.$tinta;
+            outline-offset: 3px;
+        }
+
+        &[hidden] {
+            display: none;
+        }
     }
 
     // Texto solo para lectores de pantalla (aviso de pestaña nueva).

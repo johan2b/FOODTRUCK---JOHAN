@@ -81,7 +81,6 @@
                         <section class="artLegal01__apartado" aria-labelledby="aviso-legal-5-es">
                             <h2 id="aviso-legal-5-es" class="artLegal01__titulo">5. Propiedad intelectual e industrial</h2>
                             <p>Los textos, el logotipo, el nombre comercial y el diseño de esta web pertenecen a su titular o se usan con licencia. No está permitida su reproducción, distribución o transformación sin autorización.</p>
-                            <p>Las fotografías de las hamburguesas proceden de Unsplash y se usan conforme a la <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="artLegal01__oculto"> (se abre en una pestaña nueva)</span></a>. Sus autores se indican en el archivo de fuentes del proyecto.</p>
                         </section>
 
                         <section class="artLegal01__apartado" aria-labelledby="aviso-legal-6-es">

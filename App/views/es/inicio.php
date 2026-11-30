@@ -142,22 +142,16 @@
 
                     <div class="sect02-bis__rejilla">
                         <article class="artCarta01" aria-labelledby="inicio-burger-diligencia-es">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="Hamburguesa La Diligencia con aros de cebolla, salsa barbacoa y carne"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa moduloBurger01__salsa--oscura"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__barbacoa"></span>
-                                        <span class="moduloBurger01__aros"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/diligencia.webp") ?>"
+                                    alt="Hamburguesa La Diligencia con aros de cebolla, salsa barbacoa y carne"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-diligencia-es" class="artCarta01__titulo">La Diligencia</h3>
                             <p class="artCarta01__lema">BBQ · Bourbon · Bacon</p>
@@ -165,23 +159,16 @@
                         </article>
 
                         <article class="artCarta01" aria-labelledby="inicio-burger-sheriff-es">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="Hamburguesa Sheriff Picante con lechuga, queso, jalapeños, carne y salsa picante"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa moduloBurger01__salsa--picante"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__jalapenos"></span>
-                                        <span class="moduloBurger01__queso"></span>
-                                        <span class="moduloBurger01__lechuga"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/sheriff.webp") ?>"
+                                    alt="Hamburguesa Sheriff Picante con lechuga, queso, jalapeños, carne y salsa picante"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-sheriff-es" class="artCarta01__titulo">Sheriff Picante</h3>
                             <p class="artCarta01__lema">Jalapeño · Chipotle</p>
@@ -189,23 +176,16 @@
                         </article>
 
                         <article class="artCarta01" aria-labelledby="inicio-burger-fiebre-es">
-                            <div class="artCarta01__imagen">
-                                <div class="moduloBurger01 moduloBurger01--oscuro">
-                                    <div
-                                        class="moduloBurger01__dibujo"
-                                        role="img"
-                                        aria-label="Hamburguesa Fiebre del Oro con huevo, queso cheddar, carne y miel"
-                                    >
-                                        <span class="moduloBurger01__sombra"></span>
-                                        <span class="moduloBurger01__panInferior"></span>
-                                        <span class="moduloBurger01__salsa"></span>
-                                        <span class="moduloBurger01__carne"></span>
-                                        <span class="moduloBurger01__huevo"></span>
-                                        <span class="moduloBurger01__queso"></span>
-                                        <span class="moduloBurger01__yema"></span>
-                                        <span class="moduloBurger01__panSuperior"></span>
-                                    </div>
-                                </div>
+                            <div class="artCarta01__imagen artCarta01__imagen--foto">
+                                <img
+                                    class="artCarta01__foto"
+                                    src="<?= asset("assets/img/views/burgers/fiebre.webp") ?>"
+                                    alt="Hamburguesa Fiebre del Oro con huevo, queso cheddar, carne y miel"
+                                    width="500"
+                                    height="375"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </div>
                             <h3 id="inicio-burger-fiebre-es" class="artCarta01__titulo">Fiebre del Oro</h3>
                             <p class="artCarta01__lema">Cheddar · Huevo · Miel</p>

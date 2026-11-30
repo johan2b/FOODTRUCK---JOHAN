@@ -61,7 +61,7 @@
                                     <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2.5" />
                                     <path
                                         fill="currentColor"
-                                        d="M30 17l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 38.72l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
+                                        d="M30 15.79l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 37.51l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
                                     />
                                 </svg>
                                 <span class="nav02__brandText">
@@ -132,7 +132,7 @@
                                         <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="2.5" />
                                         <path
                                             fill="currentColor"
-                                            d="M30 17l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 38.72l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
+                                            d="M30 15.79l3.53 10.86h11.42l-9.24 6.71 3.53 10.86L30 37.51l-9.24 6.71 3.53-10.86-9.24-6.71h11.42z"
                                         />
                                     </svg>
                                     <span class="footer02__brandText">
@@ -1364,6 +1364,24 @@
                     <p class="artCarta01__lema">BBQ · Bourbon · Bacon</p>
                     <p class="artCarta01__precio"><data value="12.90">12,90 €</data></p>
                 </article>
+
+                <!-- Variante con fotografía: __imagen--foto + img.artCarta01__foto (4:3). -->
+                <article class="artCarta01" aria-labelledby="artCarta01-foto-title">
+                    <div class="artCarta01__imagen artCarta01__imagen--foto">
+                        <img
+                            class="artCarta01__foto"
+                            src="<?= asset("assets/img/views/burgers/fiebre.webp") ?>"
+                            alt="Hamburguesa con huevo frito, cheddar fundido y pepinillos"
+                            width="500"
+                            height="375"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </div>
+                    <h3 id="artCarta01-foto-title" class="artCarta01__titulo">Fiebre del Oro</h3>
+                    <p class="artCarta01__lema">Cheddar · Huevo · Miel</p>
+                    <p class="artCarta01__precio"><data value="12.50">12,50 €</data></p>
+                </article>
             </section>
 
             <section aria-labelledby="showroom-artProducto01-title">
@@ -2001,6 +2019,8 @@
                                 </tbody>
                             </table>
                         </div>
+                        <!-- __boton con data-artlegal01-cookies: reabre el panel de cookieLAD; queda oculto si cookieLAD no carga. -->
+                        <p><button class="artLegal01__boton" type="button" data-artlegal01-cookies hidden>Configurar cookies</button></p>
                     </section>
                 </div>
             </section>
