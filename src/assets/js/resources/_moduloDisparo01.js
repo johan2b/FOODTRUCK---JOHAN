@@ -9,14 +9,244 @@
 // - Soporte: .moduloDisparo01__soporte, contenedor del objetivo. Lleva la sombra
 //   (drop-shadow), porque la máscara del objetivo recortaría su box-shadow.
 // - data-disparo01-etiqueta en la raíz: nombre accesible del botón de disparo.
+// - data-disparo01-sonido en la raíz (opcional): URL de una grabación del
+//   disparo. Sin ella, el sonido se sintetiza con Web Audio (revólver Colt
+//   Single Action Army de pólvora negra y el clic del martillo al amartillar).
 //
-// El JS crea dos <canvas>: las marcas de la pared (detrás de todo el contenido
-// de la raíz) y el lienzo del objetivo (bordes quemados y grietas del papel),
-// que además recibe los clics y el teclado. El agujero se recorta con una
-// máscara CSS generada en otro canvas. Los disparos son ilimitados.
+// El JS crea tres <canvas>: las marcas de la pared (detrás de todo el contenido
+// de la raíz), el lienzo del objetivo (bordes quemados y grietas del papel),
+// que además recibe los clics y el teclado, y el humo (encima de todo, sin
+// recibir clics): fogonazo y estela de humo que sale del punto del cursor,
+// como si el disparo viniera de él. El agujero se recorta con una máscara CSS
+// generada en otro canvas. Los disparos son ilimitados.
+//
+// Solo suenan los disparos del usuario (clic o teclado): el automático no,
+// porque el navegador bloquea el audio antes de la primera interacción.
 
 const RADIO_MIN = 9;
 const RADIO_MAX = 13;
+
+// --- Sonido --------------------------------------------------------------
+// Un único AudioContext para toda la página, creado en el primer disparo
+// (los navegadores solo lo permiten tras un gesto del usuario).
+let audio = null;
+let ruido = null;
+const grabaciones = new Map();
+
+function contextoAudio() {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!Contexto) {
+        return null;
+    }
+    if (!audio) {
+        audio = new Contexto();
+        // Dos segundos de ruido blanco: la materia prima de la detonación.
+        ruido = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+        const datos = ruido.getChannelData(0);
+        for (let i = 0; i < datos.length; i++) {
+            datos[i] = Math.random() * 2 - 1;
+        }
+    }
+    if (audio.state === "suspended") {
+        audio.resume();
+    }
+    return audio;
+}
+
+// Ráfaga de ruido filtrado con envolvente de ataque instantáneo y caída
+// exponencial. Devuelve el nodo final para conectarlo donde convenga.
+function rafaga(ctx, destino, { inicio, filtro, frecuencia, q = 1, volumen, caida, ataque = 0.001 }) {
+    const fuente = ctx.createBufferSource();
+    fuente.buffer = ruido;
+    // Cada ráfaga empieza en un punto distinto del ruido: ningún disparo suena igual.
+    const desfase = Math.random() * (ruido.duration - caida - 0.1);
+    const filtroNodo = ctx.createBiquadFilter();
+    filtroNodo.type = filtro;
+    filtroNodo.frequency.value = frecuencia;
+    filtroNodo.Q.value = q;
+    const ganancia = ctx.createGain();
+    ganancia.gain.setValueAtTime(0.0001, inicio);
+    ganancia.gain.exponentialRampToValueAtTime(volumen, inicio + ataque);
+    ganancia.gain.exponentialRampToValueAtTime(0.0001, inicio + ataque + caida);
+    fuente.connect(filtroNodo).connect(ganancia).connect(destino);
+    fuente.start(inicio, desfase, ataque + caida + 0.05);
+}
+
+// Colt Single Action Army (.45 Colt, pólvora negra): chasquido supersónico
+// muy corto, estampido grave y redondo, cola larga con eco de exterior y,
+// al final, el doble clic del martillo al amartillar para el siguiente tiro.
+function sintetizarColt(ctx) {
+    const t = ctx.currentTime + 0.005;
+    const variacion = 0.9 + Math.random() * 0.2;
+
+    const compresor = ctx.createDynamicsCompressor();
+    compresor.threshold.value = -10;
+    compresor.ratio.value = 6;
+    const salida = ctx.createGain();
+    salida.gain.value = 0.85;
+    compresor.connect(salida).connect(ctx.destination);
+
+    // Eco: una repetición apagada y lejana de lo que entra en él.
+    const eco = ctx.createDelay(1);
+    eco.delayTime.value = 0.16 + Math.random() * 0.06;
+    const ecoFiltro = ctx.createBiquadFilter();
+    ecoFiltro.type = "lowpass";
+    ecoFiltro.frequency.value = 1200;
+    const ecoRetorno = ctx.createGain();
+    ecoRetorno.gain.value = 0.28;
+    eco.connect(ecoFiltro).connect(ecoRetorno).connect(compresor);
+    ecoRetorno.connect(eco);
+
+    // 1. Chasquido: agudo y seco.
+    rafaga(ctx, compresor, { inicio: t, filtro: "highpass", frecuencia: 2200 * variacion, volumen: 1, caida: 0.045 });
+    // 2. Cuerpo de la detonación: ruido grave con algo más de duración.
+    rafaga(ctx, compresor, { inicio: t, filtro: "lowpass", frecuencia: 950 * variacion, volumen: 0.95, caida: 0.32 });
+    rafaga(ctx, eco, { inicio: t, filtro: "lowpass", frecuencia: 700, volumen: 0.6, caida: 0.25 });
+
+    // 3. Golpe de presión: tono grave que cae rápido (el "bum" de la pólvora negra).
+    const golpe = ctx.createOscillator();
+    golpe.type = "sine";
+    golpe.frequency.setValueAtTime(120 * variacion, t);
+    golpe.frequency.exponentialRampToValueAtTime(38, t + 0.18);
+    const golpeGanancia = ctx.createGain();
+    golpeGanancia.gain.setValueAtTime(0.0001, t);
+    golpeGanancia.gain.exponentialRampToValueAtTime(0.9, t + 0.004);
+    golpeGanancia.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    golpe.connect(golpeGanancia).connect(compresor);
+    golpe.start(t);
+    golpe.stop(t + 0.4);
+
+    // 4. Cola: retumbo del entorno que se apaga despacio.
+    rafaga(ctx, compresor, { inicio: t + 0.01, filtro: "bandpass", frecuencia: 380, q: 0.6, volumen: 0.22, caida: 1.1, ataque: 0.03 });
+
+    // 5. Martillo amartillado: dos clics metálicos (acción simple).
+    const martillo = t + 0.55 + Math.random() * 0.1;
+    rafaga(ctx, compresor, { inicio: martillo, filtro: "bandpass", frecuencia: 3200, q: 4, volumen: 0.18, caida: 0.025 });
+    rafaga(ctx, compresor, { inicio: martillo + 0.07, filtro: "bandpass", frecuencia: 2600, q: 5, volumen: 0.22, caida: 0.03 });
+}
+
+// Grabación propia (data-disparo01-sonido): se descarga y decodifica una vez.
+// Si falla, se usa el sonido sintetizado.
+function sonarGrabacion(ctx, url) {
+    if (!grabaciones.has(url)) {
+        grabaciones.set(
+            url,
+            fetch(url)
+                .then((respuesta) => respuesta.arrayBuffer())
+                .then((datos) => ctx.decodeAudioData(datos))
+                .catch(() => null),
+        );
+    }
+    grabaciones.get(url).then((buffer) => {
+        if (!buffer) {
+            sintetizarColt(ctx);
+            return;
+        }
+        const fuente = ctx.createBufferSource();
+        fuente.buffer = buffer;
+        fuente.connect(ctx.destination);
+        fuente.start();
+    });
+}
+
+function sonarDisparo(url) {
+    const ctx = contextoAudio();
+    if (!ctx) {
+        return;
+    }
+    url ? sonarGrabacion(ctx, url) : sintetizarColt(ctx);
+}
+
+// --- Humo ----------------------------------------------------------------
+// Bocanadas de humo (círculos con degradado) que salen del punto del disparo:
+// una primera ráfaga rápida hacia fuera (los gases del cañón) y otras más
+// lentas que suben ondulando, como el humo que queda saliendo del revólver.
+function crearBocanadas(x, y) {
+    const ahora = performance.now();
+    const bocanadas = [];
+    // Ráfaga inicial: sale en todas direcciones y frena enseguida.
+    for (let i = 0; i < 12; i++) {
+        const angulo = Math.random() * Math.PI * 2;
+        const velocidad = 0.35 + Math.random() * 0.45;
+        bocanadas.push({
+            x,
+            y,
+            vx: Math.cos(angulo) * velocidad,
+            vy: Math.sin(angulo) * velocidad - 0.05,
+            radio: 8 + Math.random() * 6,
+            crece: 0.045 + Math.random() * 0.035,
+            opacidad: 0.6 + Math.random() * 0.2,
+            nace: ahora,
+            vida: 1100 + Math.random() * 600,
+            fase: Math.random() * Math.PI * 2,
+        });
+    }
+    // Estela: nace durante unos 0,7 s y sube despacio.
+    for (let i = 0; i < 18; i++) {
+        bocanadas.push({
+            x: x + (Math.random() - 0.5) * 4,
+            y: y + (Math.random() - 0.5) * 4,
+            vx: (Math.random() - 0.5) * 0.04,
+            vy: -0.05 - Math.random() * 0.05,
+            radio: 6 + Math.random() * 4,
+            crece: 0.022 + Math.random() * 0.02,
+            opacidad: 0.45 + Math.random() * 0.2,
+            nace: ahora + i * 40,
+            vida: 2000 + Math.random() * 1000,
+            fase: Math.random() * Math.PI * 2,
+        });
+    }
+    return bocanadas;
+}
+
+// Fogonazo: destello naranja muy breve en el punto del disparo.
+function pintarFogonazo(ctx, f, ahora) {
+    const progreso = (ahora - f.nace) / 90;
+    if (progreso >= 1) {
+        return false;
+    }
+    const radio = 10 + progreso * 22;
+    const degradado = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, radio);
+    degradado.addColorStop(0, `rgba(255, 244, 200, ${0.95 * (1 - progreso)})`);
+    degradado.addColorStop(0.35, `rgba(255, 170, 60, ${0.7 * (1 - progreso)})`);
+    degradado.addColorStop(1, "rgba(200, 60, 20, 0)");
+    ctx.fillStyle = degradado;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, radio, 0, Math.PI * 2);
+    ctx.fill();
+    return true;
+}
+
+// Avanza y pinta una bocanada; devuelve false cuando ya se ha disipado.
+function pintarBocanada(ctx, b, ahora, paso) {
+    if (ahora < b.nace) {
+        return true;
+    }
+    const edad = ahora - b.nace;
+    if (edad >= b.vida) {
+        return false;
+    }
+    // Rozamiento del aire, flotación hacia arriba y un leve vaivén.
+    b.vx *= Math.pow(0.985, paso);
+    b.vy = b.vy * Math.pow(0.985, paso) - 0.0009 * paso;
+    b.x += (b.vx + Math.sin(b.fase + edad / 260) * 0.03) * paso;
+    b.y += b.vy * paso;
+    b.radio += b.crece * paso;
+
+    const progreso = edad / b.vida;
+    // Aparece rápido y se desvanece despacio.
+    const alfa = b.opacidad * Math.min(1, progreso * 8) * Math.pow(1 - progreso, 1.6);
+    const degradado = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radio);
+    // Gris medio: se distingue sobre el fondo oscuro y sobre el papel crema.
+    degradado.addColorStop(0, `rgba(196, 188, 176, ${alfa})`);
+    degradado.addColorStop(0.55, `rgba(140, 132, 122, ${alfa * 0.6})`);
+    degradado.addColorStop(1, "rgba(110, 102, 94, 0)");
+    ctx.fillStyle = degradado;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.radio, 0, Math.PI * 2);
+    ctx.fill();
+    return true;
+}
 
 // Generador pseudoaleatorio con semilla: cada agujero se redibuja igual.
 function azar(semilla) {
@@ -192,6 +422,45 @@ function iniciar(raiz) {
     lienzo.setAttribute("aria-label", raiz.dataset.disparo01Etiqueta || "Disparar");
     objetivo.append(lienzo);
 
+    // Humo: encima de todo y sin recibir clics.
+    const humo = document.createElement("canvas");
+    humo.className = "moduloDisparo01__humo";
+    humo.setAttribute("aria-hidden", "true");
+    raiz.append(humo);
+    let ctxHumo;
+    let bocanadas = [];
+    let fogonazos = [];
+    let animando = false;
+    let ultimoFotograma = 0;
+
+    // Bucle de animación: solo corre mientras queda humo en el aire.
+    const animarHumo = (ahora) => {
+        // paso: milisegundos desde el fotograma anterior (acotado tras pausas).
+        const paso = Math.min(50, ahora - ultimoFotograma);
+        ultimoFotograma = ahora;
+        ctxHumo.clearRect(0, 0, raiz.clientWidth, raiz.clientHeight);
+        bocanadas = bocanadas.filter((b) => pintarBocanada(ctxHumo, b, ahora, paso));
+        fogonazos = fogonazos.filter((f) => pintarFogonazo(ctxHumo, f, ahora));
+        if (bocanadas.length || fogonazos.length) {
+            window.requestAnimationFrame(animarHumo);
+        } else {
+            animando = false;
+        }
+    };
+
+    const echarHumo = (x, y) => {
+        if (reducido.matches) {
+            return;
+        }
+        fogonazos.push({ x, y, nace: performance.now() });
+        bocanadas.push(...crearBocanadas(x, y));
+        if (!animando) {
+            animando = true;
+            ultimoFotograma = performance.now();
+            window.requestAnimationFrame(animarHumo);
+        }
+    };
+
     // Máscara: blanco = se ve, transparente = agujero.
     const mascara = document.createElement("canvas");
     let urlMascara = null;
@@ -276,6 +545,7 @@ function iniciar(raiz) {
         ctxMascara.fillRect(0, 0, mascara.width, mascara.height);
         ctxLienzo = prepararLienzo(lienzo, ancho, alto);
         ctxPared = prepararLienzo(pared, raiz.clientWidth, raiz.clientHeight);
+        ctxHumo = prepararLienzo(humo, raiz.clientWidth, raiz.clientHeight);
         const centro = centroObjetivo();
         disparos.forEach((d) => {
             pintarObjetivo(ctxMascara, ctxLienzo, d, ancho, alto);
@@ -288,7 +558,13 @@ function iniciar(raiz) {
 
     // x, y: punto del impacto en coordenadas locales del objetivo (sin girar).
     // xPared, yPared: el mismo punto sobre la pared, relativo a la raíz.
-    const disparar = (x, y, xPared, yPared) => {
+    // conSonido: solo en los disparos del usuario (clic o teclado).
+    const disparar = (x, y, xPared, yPared, conSonido = false) => {
+        if (conSonido) {
+            sonarDisparo(raiz.dataset.disparo01Sonido);
+        }
+        echarHumo(xPared, yPared);
+
         const { ancho, alto } = medidas();
         const centro = centroObjetivo();
         const semilla = Math.floor(Math.random() * 1e9);
@@ -323,21 +599,21 @@ function iniciar(raiz) {
     lienzo.addEventListener("click", (evento) => {
         // offsetX/Y están en coordenadas locales del lienzo, sin el giro.
         const enPared = paredDesdePantalla(evento.clientX, evento.clientY);
-        disparar(evento.offsetX, evento.offsetY, enPared.x, enPared.y);
+        disparar(evento.offsetX, evento.offsetY, enPared.x, enPared.y, true);
     });
 
     // Teclado: Intro o Espacio disparan a un punto al azar del objetivo.
-    const disparoAlAzar = (u = 0.12 + Math.random() * 0.76, v = 0.1 + Math.random() * 0.8) => {
+    const disparoAlAzar = (u = 0.12 + Math.random() * 0.76, v = 0.1 + Math.random() * 0.8, conSonido = false) => {
         const { ancho, alto } = medidas();
         // Aproximación al punto de la pared: el giro del cartel es de pocos grados.
         const centro = centroObjetivo();
-        disparar(u * ancho, v * alto, centro.x + (u - 0.5) * ancho, centro.y + (v - 0.5) * alto);
+        disparar(u * ancho, v * alto, centro.x + (u - 0.5) * ancho, centro.y + (v - 0.5) * alto, conSonido);
     };
 
     lienzo.addEventListener("keydown", (evento) => {
         if (evento.key === "Enter" || evento.key === " ") {
             evento.preventDefault();
-            disparoAlAzarEnPantalla(0.12 + Math.random() * 0.76, 0.1 + Math.random() * 0.8);
+            disparoAlAzarEnPantalla(0.12 + Math.random() * 0.76, 0.1 + Math.random() * 0.8, true);
         }
     });
 
@@ -367,15 +643,15 @@ function iniciar(raiz) {
 
     // Dispara a un punto local (u, v) calculando su posición real en pantalla
     // con la matriz del objetivo, para que la marca de la pared quede detrás.
-    function disparoAlAzarEnPantalla(u, v) {
+    function disparoAlAzarEnPantalla(u, v, conSonido = false) {
         const { ancho, alto } = medidas();
         const punto = localAPantalla(objetivo, u * ancho, v * alto);
         if (!punto) {
-            disparoAlAzar(u, v);
+            disparoAlAzar(u, v, conSonido);
             return;
         }
         const enPared = paredDesdePantalla(punto.x, punto.y);
-        disparar(u * ancho, v * alto, enPared.x, enPared.y);
+        disparar(u * ancho, v * alto, enPared.x, enPared.y, conSonido);
     }
 }
 

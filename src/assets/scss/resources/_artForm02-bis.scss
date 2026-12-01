@@ -10,7 +10,7 @@
 .artForm02-bis {
     position: relative;
     width: 100%;
-    padding: clamp(2rem, 5vw, 3rem);
+    padding: clamp(1.25rem, 6vw, 3rem);
     background-color: w.$crema;
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
 
@@ -293,6 +293,15 @@
         text-transform: uppercase;
         cursor: pointer;
         transition: background-color 200ms ease;
+
+        // Es un <input type="submit">: su texto no pasa a otra línea, así que
+        // en pantallas muy estrechas se compacta y ocupa todo el ancho.
+        @media only screen and (max-width: 359.98px) {
+            align-self: stretch;
+            padding-inline: 0.75rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
 
         &:hover {
             background-color: w.$rojoHover;

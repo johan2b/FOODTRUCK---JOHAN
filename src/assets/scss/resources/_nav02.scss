@@ -21,12 +21,41 @@ $nav02RojoHover: #d12e24;
 $nav02Fuente: "League Spartan", c.$fuenteTextos, sans-serif;
 $nav02Ancho: 1320px;
 $nav02Control: 2.75rem;
+// Alto de la barra en móvil y tablet: __inner (5rem) + franja inferior
+// (::after, 12px de alto + 3px de borde).
+$nav02Alto: calc(5rem + 15px);
+// Por debajo de este ancho se compacta la marca para que quepa el botón.
+$nav02Estrecho: 360px;
+// Pantallas apaisadas bajas (móvil en horizontal): barra compacta para que
+// la barra fija no se coma la pantalla. No afecta a escritorio ni a tablets.
+$nav02Apaisado: "only screen and (orientation: landscape) and (max-height: 500px) and (max-width: #{c.$desktop - 0.02px})";
+// Alto de la barra compacta: __inner (3.25rem) + ::after (8px + 3px de borde).
+$nav02AltoApaisado: calc(3.25rem + 11px);
+
+// En móvil y tablet la barra queda fija arriba: los anclajes se desplazan
+// su alto para que el destino no quede debajo de ella.
+html {
+    @media only screen and (max-width: calc(#{c.$desktop} - 0.02px)) {
+        scroll-padding-top: $nav02Alto;
+    }
+
+    @media #{$nav02Apaisado} {
+        scroll-padding-top: $nav02AltoApaisado;
+    }
+}
 
 .nav02 {
-    position: relative;
+    // Sticky en móvil y tablet: siempre visible arriba al hacer scroll. Debe
+    // ser hijo directo de <body>, sin ancestros con overflow.
+    position: sticky;
+    top: 0;
     z-index: 900;
     width: 100%;
     background-color: $nav02Fondo;
+
+    @media only screen and (min-width: c.$desktop) {
+        position: relative;
+    }
 
     // Línea roja continua y franja discontinua bajo la barra, gastadas.
     &::after {
@@ -55,11 +84,17 @@ $nav02Control: 2.75rem;
     }
 
     &__brand {
+        // Cede espacio antes que el botón hamburguesa.
+        min-width: 0;
         display: inline-flex;
         align-items: center;
         gap: 0.85rem;
         text-decoration: none;
         border-radius: 4px;
+
+        @media only screen and (max-width: calc(#{$nav02Estrecho} - 0.02px)) {
+            gap: 0.6rem;
+        }
 
         &:focus-visible {
             outline: 2px solid $nav02Crema;
@@ -72,6 +107,10 @@ $nav02Control: 2.75rem;
         height: 2.75rem;
         flex: 0 0 auto;
         color: $nav02Rojo;
+        @media only screen and (max-width: calc(#{$nav02Estrecho} - 0.02px)) {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
         @media only screen and (min-width: c.$tablet) {
             width: 3.6rem;
             height: 3.6rem;
@@ -94,6 +133,11 @@ $nav02Control: 2.75rem;
         text-transform: uppercase;
         white-space: nowrap;
 
+        @media only screen and (max-width: calc(#{$nav02Estrecho} - 0.02px)) {
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+        }
+
         @media only screen and (min-width: c.$desktop) {
             font-size: clamp(1.4rem, 1.6vw, 1.9rem);
         }
@@ -108,10 +152,17 @@ $nav02Control: 2.75rem;
         letter-spacing: 0.22em;
         line-height: 1;
         text-transform: uppercase;
+
+        @media only screen and (max-width: calc(#{$nav02Estrecho} - 0.02px)) {
+            font-size: 0.5rem;
+            letter-spacing: 0.14em;
+        }
     }
 
     &__toggle {
         position: relative;
+        // Tamaño fijo: si encogiera, las líneas (absolutas) saldrían del marco.
+        flex: 0 0 auto;
         width: $nav02Control;
         height: $nav02Control;
         border: 1px solid rgba($nav02Crema, 0.35);
@@ -365,10 +416,20 @@ $nav02Control: 2.75rem;
             }
         }
 
+        // Con la barra fija, el panel no puede pasar del alto de pantalla
+        // restante: si no cabe (p. ej. móvil en horizontal) __panelInner hace
+        // scroll. Es __panelInner y no __panel porque su overflow: hidden es
+        // el que recorta la animación de apertura.
         .nav02__panel {
             grid-template-rows: 1fr;
+            max-height: calc(100dvh - #{$nav02Alto});
             visibility: visible;
             transition-delay: 0s;
+        }
+
+        .nav02__panelInner {
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
     }
 
@@ -376,6 +437,48 @@ $nav02Control: 2.75rem;
         *,
         &::after {
             transition: none !important;
+        }
+    }
+
+    // Barra compacta en pantallas apaisadas bajas ($nav02Apaisado). Va al
+    // final y agrupada para que gane a las reglas de móvil y tablet.
+    @media #{$nav02Apaisado} {
+        &::after {
+            height: 8px;
+        }
+
+        .nav02__inner {
+            min-height: 3.25rem;
+        }
+
+        .nav02__logo {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .nav02__brandText {
+            gap: 0.2rem;
+        }
+
+        .nav02__name {
+            font-size: 1.1rem;
+        }
+
+        .nav02__tagline {
+            font-size: 0.5rem;
+        }
+
+        .nav02__link {
+            padding-block: 0.65rem;
+        }
+
+        .nav02__cta {
+            margin-bottom: 0.75rem;
+            padding-block: 0.8rem;
+        }
+
+        &.is-open .nav02__panel {
+            max-height: calc(100dvh - #{$nav02AltoApaisado});
         }
     }
 }

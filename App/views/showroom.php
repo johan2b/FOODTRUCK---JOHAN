@@ -2074,7 +2074,7 @@
             <section aria-labelledby="showroom-moduloDisparo01-title">
                 <h2 id="showroom-moduloDisparo01-title">moduloDisparo01</h2>
 
-                <!-- moduloDisparo01: clic (o Intro/Espacio) en el cartel = agujero de bala; la marca queda en la pared (raíz). -->
+                <!-- moduloDisparo01: clic (o Intro/Espacio) en el cartel = agujero de bala, humo desde el cursor y sonido de Colt; la marca queda en la pared (raíz). data-disparo01-sonido="url" (opcional) usa una grabación propia. -->
                 <div class="header01-bis moduloDisparo01" data-disparo01-etiqueta="Disparar al cartel">
                     <div class="header01-bis__inner">
                         <div class="header01-bis__media moduloDisparo01__soporte">

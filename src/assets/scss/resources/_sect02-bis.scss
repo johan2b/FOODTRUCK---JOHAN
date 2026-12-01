@@ -164,7 +164,9 @@ $sucio: 0.75rem;
         margin: 0;
         color: w.$crema;
         font-family: w.$fuenteTitulo;
-        font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+        // min(..., 9.2vw): por debajo de ~330 px reduce el mínimo para que
+        // palabras largas (p. ej. "aparkatuko") quepan hasta 280 px.
+        font-size: min(clamp(1.9rem, 4.6vw, 3.4rem), 9.2vw);
         font-weight: 400;
         letter-spacing: 0.02em;
         line-height: 1.08;
@@ -205,11 +207,16 @@ $sucio: 0.75rem;
         color: w.$tinta;
     }
 
-    // Las tarjetas ocupan todo el ancho de su columna.
+    // Las tarjetas ocupan todo el ancho de su columna. En móvil recuperan
+    // parte del margen lateral de __contenido para ganar ancho.
     &__rejilla {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
         gap: 1.25rem;
+
+        @media only screen and (max-width: calc(#{c.$tablet} - 0.02px)) {
+            margin-inline: -0.5rem;
+        }
 
         > * {
             max-width: none;
@@ -232,6 +239,9 @@ $sucio: 0.75rem;
 
     &__dividido {
         display: grid;
+        // minmax(0, 1fr): el contenido (campos, enlaces largos) no ensancha la
+        // columna por encima del viewport.
+        grid-template-columns: minmax(0, 1fr);
         align-items: center;
         gap: 3rem;
 
@@ -242,8 +252,13 @@ $sucio: 0.75rem;
     }
 
     // Columna principal más ancha y alineada arriba (formulario + tarjetas).
+    // En móvil, formulario y tarjetas centrados con un margen lateral menor.
     &__dividido--asimetrico {
         align-items: start;
+
+        @media only screen and (max-width: calc(#{c.$tablet} - 0.02px)) {
+            margin-inline: -0.5rem;
+        }
 
         @media only screen and (min-width: c.$desktop) {
             grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

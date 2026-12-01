@@ -20,6 +20,9 @@
         width: min(100%, 1320px);
         margin-inline: auto;
         display: grid;
+        // minmax(0, 1fr): una palabra larga no ensancha la columna (ni el
+        // cartel de __media) por encima del viewport.
+        grid-template-columns: minmax(0, 1fr);
         align-items: center;
         gap: 3.5rem;
 
@@ -55,8 +58,9 @@
         margin: 0;
         color: w.$crema;
         font-family: w.$fuenteTitulo;
-        // Mínimo bajo para palabras largas (p. ej. "mendebaldeko") en móvil.
-        font-size: clamp(1.75rem, 7vw, 4.8rem);
+        // Mínimo bajo para palabras largas (p. ej. "mendebaldeko") en móvil:
+        // cabe hasta 280 px de ancho.
+        font-size: clamp(1.3rem, 7vw, 4.8rem);
         font-weight: 400;
         letter-spacing: 0.02em;
         line-height: 1.02;
@@ -96,7 +100,7 @@
         padding-bottom: 1rem;
 
         .header01-bis__inner {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .header01-bis__content {
@@ -106,8 +110,8 @@
 
         .header01-bis__titulo {
             max-width: 20ch;
-            // El mínimo permite que palabras largas como "hamburguesas" quepan a 360 px.
-            font-size: clamp(1.75rem, 8vw, 5.4rem);
+            // El mínimo permite que palabras largas como "hamburguesas" quepan a 280 px.
+            font-size: clamp(1.3rem, 8vw, 5.4rem);
             text-align: center;
         }
     }

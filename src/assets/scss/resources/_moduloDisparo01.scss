@@ -12,18 +12,26 @@
 //   agujeros. __soporte--golpe es la sacudida de cada impacto.
 // - __lienzo: canvas del objetivo (bordes quemados); recibe clics y teclado.
 // - __marcas: canvas de la pared, detrás de todo el contenido de la raíz.
+// - __humo: canvas del fogonazo y el humo de cada disparo, por encima de todo
+//   y sin recibir clics (no se pinta con prefers-reduced-motion: reduce).
 
 .moduloDisparo01 {
     position: relative;
     isolation: isolate;
 
-    &__marcas {
+    &__marcas,
+    &__humo {
         position: absolute;
         inset: 0;
         z-index: -1;
         width: 100%;
         height: 100%;
         pointer-events: none;
+    }
+
+    // Por encima del objetivo y de su lienzo (z-index: 2).
+    &__humo {
+        z-index: 3;
     }
 
     &__soporte {
