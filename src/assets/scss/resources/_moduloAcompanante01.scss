@@ -1,0 +1,195 @@
+@use "sass:math";
+@use "config" as c;
+
+// moduloAcompanante01
+// Ilustraciones de acompañamientos con el mismo estilo plano que
+// moduloBurger01: patatas fritas en cucurucho, vaso de refresco y botella de
+// agua. Cada pieza es un elemento del dibujo posicionado con porcentajes sobre
+// un lienzo de 200 x 250, así que escala con el ancho del módulo. El orden del
+// HTML decide qué capa queda encima.
+//
+// Variantes (capas dentro de __dibujo):
+// - Patatas: __sombra, __papas, __cucurucho.
+// - Refresco: __sombra, __pajita, __vaso, __tapa.
+// - Agua: __sombra, __botella, __cuello, __tapon, __etiqueta.
+// --oscuro: sombra oscura para fondos oscuros (como moduloBurger01--oscuro).
+
+$lienzoAncho: 200;
+$lienzoAlto: 250;
+
+// Paleta compartida con moduloBurger01 y el tema western.
+$sombra: #9e9e9e;
+$sombraOscura: #0b0806;
+$papa: #f2b632;
+$papaTostada: #d98b3b;
+$rojo: #b5241c;
+$rojoOscuro: #8f1c16;
+$crema: #f1e4c8;
+$cremaOscura: #d8c9a6;
+$agua: #8fc3dc;
+$aguaClara: #c4e2ee;
+$aguaOscura: #3f7fa3;
+$aguaTapon: #2f6585;
+
+// Coloca una capa a partir de sus coordenadas en el lienzo (x1, y1) - (x2, y2).
+@mixin capa($x1, $y1, $x2, $y2) {
+    left: math.percentage(math.div($x1, $lienzoAncho));
+    top: math.percentage(math.div($y1, $lienzoAlto));
+    width: math.percentage(math.div($x2 - $x1, $lienzoAncho));
+    height: math.percentage(math.div($y2 - $y1, $lienzoAlto));
+}
+
+// Palito de patata: x e y relativos a __papas, alto en %.
+@function palito($color, $x, $y, $alto) {
+    // Interpolado: dentro de una función Sass leería "/" como una división.
+    @return linear-gradient($color, $color) #{$x} #{$y} #{"/"} 11% #{$alto} no-repeat;
+}
+
+.moduloAcompanante01-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    width: 100%;
+    max-width: c.$desktop;
+    gap: c.$padMin;
+    padding: c.$padMin;
+    list-style: none;
+}
+
+.moduloAcompanante01 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.5rem;
+    width: 100%;
+    max-width: 200px;
+    margin-inline: auto;
+
+    &__dibujo {
+        position: relative;
+        width: 100%;
+        aspect-ratio: #{$lienzoAncho} / #{$lienzoAlto};
+
+        > * {
+            position: absolute;
+        }
+    }
+
+    &__nombre {
+        font-family: c.$fuenteTextos;
+        color: c.$color01;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    &__sombra {
+        @include capa(30, 236, 170, 250);
+        border-radius: 50%;
+        background-color: $sombra;
+    }
+
+    &--oscuro &__sombra {
+        background-color: $sombraOscura;
+    }
+
+    // Patatas fritas
+
+    // Palitos a distintas alturas; las que asoman por detrás, más tostadas.
+    &__papas {
+        @include capa(46, 28, 154, 140);
+        background:
+            palito($papa, 4%, 34%, 70%),
+            palito($papa, 22%, 12%, 90%),
+            palito($papa, 40%, 26%, 76%),
+            palito($papa, 58%, 6%, 96%),
+            palito($papa, 78%, 20%, 82%),
+            palito($papa, 96%, 38%, 66%),
+            palito($papaTostada, 13%, 22%, 80%),
+            palito($papaTostada, 31%, 0%, 100%),
+            palito($papaTostada, 50%, 16%, 86%),
+            palito($papaTostada, 68%, 10%, 92%),
+            palito($papaTostada, 87%, 28%, 74%);
+    }
+
+    // Cucurucho rojo con una franja crema y una estrella.
+    &__cucurucho {
+        @include capa(40, 104, 160, 244);
+        background:
+            linear-gradient($crema, $crema) center 30% / 100% 8% no-repeat,
+            linear-gradient(90deg, $rojoOscuro 0 10%, transparent 10% 90%, $rojoOscuro 90%),
+            $rojo;
+        clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+
+        // Estrella de sheriff.
+        &::after {
+            content: "";
+            position: absolute;
+            left: 36%;
+            top: 48%;
+            width: 28%;
+            aspect-ratio: 1;
+            background-color: $crema;
+            clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+    }
+
+    // Refresco
+
+    &__pajita {
+        @include capa(106, 8, 118, 72);
+        background: repeating-linear-gradient(180deg, $rojo 0 12%, $crema 12% 24%);
+        rotate: 14deg;
+        transform-origin: 50% 100%;
+    }
+
+    // Vaso de cartón crema con banda roja.
+    &__vaso {
+        @include capa(48, 70, 152, 244);
+        background:
+            linear-gradient($rojo, $rojo) center 42% / 100% 26% no-repeat,
+            linear-gradient($rojoOscuro, $rojoOscuro) center 58% / 100% 3% no-repeat,
+            linear-gradient(90deg, $cremaOscura 0 12%, transparent 12% 88%, $cremaOscura 88%),
+            $crema;
+        clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    }
+
+    &__tapa {
+        @include capa(42, 60, 158, 76);
+        border-radius: 999px;
+        background:
+            linear-gradient($cremaOscura, $cremaOscura) bottom / 100% 40% no-repeat,
+            $crema;
+    }
+
+    // Agua
+
+    // Cuerpo de la botella: aire arriba, agua abajo y un reflejo vertical.
+    &__botella {
+        @include capa(64, 70, 136, 244);
+        border-radius: 22% 22% 12% 12% / 12% 12% 6% 6%;
+        background:
+            linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)) 18% 0 / 10% 100% no-repeat,
+            linear-gradient($aguaClara 0 14%, $agua 14%);
+    }
+
+    &__cuello {
+        @include capa(80, 40, 120, 74);
+        background-color: $aguaClara;
+        clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+    }
+
+    &__tapon {
+        @include capa(82, 22, 118, 44);
+        border-radius: 3px;
+        background:
+            repeating-linear-gradient(90deg, $aguaOscura 0 12%, $aguaTapon 12% 18%);
+    }
+
+    // Etiqueta crema con dos líneas de "texto".
+    &__etiqueta {
+        @include capa(64, 128, 136, 182);
+        background:
+            linear-gradient($aguaOscura, $aguaOscura) center 38% / 60% 10% no-repeat,
+            linear-gradient($aguaOscura, $aguaOscura) center 66% / 40% 8% no-repeat,
+            $crema;
+    }
+}

@@ -2,7 +2,8 @@
 // moduloCarrito01 (euskera): botón flotante y panel del carrito.
 // La vista debe importar _moduloCarrito01.scss y ejecutar moduloCarrito01() desde su entrada.
 // Los textos con %s los completa el JS con el nombre de la hamburguesa.
-// Cada línea del carrito muestra el dibujo moduloBurger01 de su hamburguesa: las
+// Cada línea del carrito muestra el dibujo moduloBurger01 de su hamburguesa (en los
+// menús, con las patatas y la bebida de moduloAcompanante01): las
 // capas salen de App/config/carta.php y el JS clona la plantilla data-carrito-dibujo.
 $cartaCarrito = require app_path("config/carta.php");
 ?>
@@ -81,6 +82,38 @@ $cartaCarrito = require app_path("config/carta.php");
             </div>
         </template>
     <?php endforeach; ?>
+
+    <?php // Acompañamientos de los menús (App/config/menu.php): "papas" y una plantilla por cada opción de bebida, con la misma clave. ?>
+    <template data-carrito-acompanante="papas">
+        <div class="moduloAcompanante01 moduloAcompanante01--oscuro">
+            <div class="moduloAcompanante01__dibujo">
+                <span class="moduloAcompanante01__sombra"></span>
+                <span class="moduloAcompanante01__papas"></span>
+                <span class="moduloAcompanante01__cucurucho"></span>
+            </div>
+        </div>
+    </template>
+    <template data-carrito-acompanante="refresco">
+        <div class="moduloAcompanante01 moduloAcompanante01--oscuro">
+            <div class="moduloAcompanante01__dibujo">
+                <span class="moduloAcompanante01__sombra"></span>
+                <span class="moduloAcompanante01__pajita"></span>
+                <span class="moduloAcompanante01__vaso"></span>
+                <span class="moduloAcompanante01__tapa"></span>
+            </div>
+        </div>
+    </template>
+    <template data-carrito-acompanante="agua">
+        <div class="moduloAcompanante01 moduloAcompanante01--oscuro">
+            <div class="moduloAcompanante01__dibujo">
+                <span class="moduloAcompanante01__sombra"></span>
+                <span class="moduloAcompanante01__botella"></span>
+                <span class="moduloAcompanante01__cuello"></span>
+                <span class="moduloAcompanante01__tapon"></span>
+                <span class="moduloAcompanante01__etiqueta"></span>
+            </div>
+        </div>
+    </template>
 
     <p class="moduloCarrito01__aviso" data-carrito-aviso role="status" aria-live="polite"></p>
 </div>

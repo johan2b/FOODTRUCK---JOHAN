@@ -2,6 +2,7 @@
 @use "western" as w;
 // Miniaturas de las líneas del carrito: el carrito está en varias vistas.
 @use "moduloBurger01";
+@use "moduloAcompanante01";
 
 // moduloCarrito01: botón flotante con contador y panel lateral (<dialog>) con
 // las hamburguesas añadidas, sus cantidades y el total. Comportamiento en
@@ -159,6 +160,11 @@
         gap: 0.6rem 1rem;
         padding: 1.1rem 0;
         border-bottom: 1px dashed w.$fondoBorde;
+
+        // Con sitio, más ancho para el bodegón de los menús (__menu).
+        @media only screen and (min-width: 420px) {
+            grid-template-columns: 5.5rem 1fr auto;
+        }
     }
 
     // Dibujo moduloBurger01 de la hamburguesa, a la izquierda de sus dos filas.
@@ -169,6 +175,36 @@
         .moduloBurger01 {
             max-width: none;
         }
+    }
+
+    // Menú: bodegón con la hamburguesa delante, las patatas detrás a la
+    // izquierda y la bebida detrás a la derecha (moduloAcompanante01).
+    &__menu {
+        position: relative;
+        aspect-ratio: 6 / 5;
+
+        > * {
+            position: absolute;
+            bottom: 0;
+        }
+    }
+
+    // Los acompañamientos asoman por los lados y por encima de la hamburguesa.
+    &__papas {
+        left: 0;
+        bottom: 10%;
+        width: 40%;
+    }
+
+    &__bebida {
+        right: 0;
+        bottom: 10%;
+        width: 36%;
+    }
+
+    &__menu &__burger {
+        left: 20%;
+        width: 60%;
     }
 
     &__nombre {

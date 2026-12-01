@@ -7,6 +7,8 @@
 // - Guarda las líneas en localStorage para conservarlas entre páginas y pestañas.
 // - Panel <dialog> con cantidades (+, −, eliminar) y total.
 // - Cada línea muestra la miniatura de su hamburguesa clonando <template data-carrito-dibujo="id">.
+//   Los menús añaden las patatas y su bebida (moduloAcompanante01) clonando
+//   <template data-carrito-acompanante="papas"> y el de la bebida de su id.
 // - En el formulario de pedidos ([data-carrito-pedido], o ?pedido=llevar en eventos)
 //   marca el motivo "llevar" si existe, rellena el campo oculto
 //   "pedido" y muestra el resumen. El servidor recalcula los precios con
@@ -64,6 +66,9 @@ const rellenar = (plantilla, valor) => plantilla.replace("%s", valor);
 // "forajido--menu-agua" → "forajido": la miniatura es la de la hamburguesa.
 const hamburguesaDe = (id) => id.split("--")[0];
 
+// "forajido--menu-agua" → "agua"; null si la línea no es un menú.
+const bebidaDe = (id) => id.match(/--menu-(.+)$/)?.[1] ?? null;
+
 // Datos del producto: del contenedor [data-carrito-producto] o del propio botón.
 const datosProducto = (elemento) => {
     const origen = elemento.closest("[data-carrito-producto]") ?? elemento;
@@ -100,6 +105,39 @@ export function moduloCarrito01(root = document) {
 
     let lineas = leer();
     let temporizadorAviso = null;
+
+    // Clona una plantilla de dibujo y devuelve su elemento raíz (o null).
+    const clonarDibujo = (selector, clase) => {
+        const plantillaDibujo = carrito.querySelector(selector);
+        const dibujo = plantillaDibujo?.content.firstElementChild?.cloneNode(true) ?? null;
+        dibujo?.classList.add(clase);
+        return dibujo;
+    };
+
+    // Miniatura de una línea: la hamburguesa y, si es un menú, un bodegón con
+    // las patatas detrás a la izquierda y la bebida pedida detrás a la derecha.
+    const miniaturaDe = (id) => {
+        const hamburguesa = clonarDibujo(
+            `[data-carrito-dibujo="${CSS.escape(hamburguesaDe(id))}"]`,
+            "moduloCarrito01__burger",
+        );
+        const bebida = bebidaDe(id);
+
+        if (!hamburguesa || !bebida) {
+            return hamburguesa;
+        }
+
+        const menu = document.createElement("div");
+        menu.className = "moduloCarrito01__menu";
+        menu.append(
+            ...[
+                clonarDibujo('[data-carrito-acompanante="papas"]', "moduloCarrito01__papas"),
+                clonarDibujo(`[data-carrito-acompanante="${CSS.escape(bebida)}"]`, "moduloCarrito01__bebida"),
+                hamburguesa,
+            ].filter(Boolean),
+        );
+        return menu;
+    };
 
     const formato = (euros) => moneda.format(euros);
     const unidades = () => lineas.reduce((suma, l) => suma + l.cantidad, 0);
@@ -150,9 +188,9 @@ export function moduloCarrito01(root = document) {
             ...lineas.map((linea) => {
                 const item = plantilla.content.firstElementChild.cloneNode(true);
                 item.dataset.id = linea.id;
-                const dibujo = carrito.querySelector(`[data-carrito-dibujo="${CSS.escape(hamburguesaDe(linea.id))}"]`);
-                if (dibujo) {
-                    item.querySelector('[data-campo="miniatura"]').append(dibujo.content.cloneNode(true));
+                const miniatura = miniaturaDe(linea.id);
+                if (miniatura) {
+                    item.querySelector('[data-campo="miniatura"]').append(miniatura);
                 }
                 item.querySelector('[data-campo="nombre"]').textContent = linea.nombre;
                 item.querySelector('[data-campo="unitario"]').textContent = formato(linea.precio);

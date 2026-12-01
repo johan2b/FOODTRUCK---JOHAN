@@ -1255,6 +1255,47 @@
                 </ul>
             </section>
 
+            <section aria-labelledby="showroom-moduloAcompanante01-title">
+                <h2 id="showroom-moduloAcompanante01-title">moduloAcompanante01</h2>
+
+                <!-- moduloAcompanante01: acompañamientos con el estilo de moduloBurger01. El carrito los combina con la hamburguesa en los menús. -->
+                <ul class="moduloAcompanante01-lista">
+                    <li>
+                        <figure class="moduloAcompanante01">
+                            <div class="moduloAcompanante01__dibujo" role="img" aria-label="Patatas fritas en cucurucho">
+                                <span class="moduloAcompanante01__sombra"></span>
+                                <span class="moduloAcompanante01__papas"></span>
+                                <span class="moduloAcompanante01__cucurucho"></span>
+                            </div>
+                            <figcaption class="moduloAcompanante01__nombre">Patatas</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="moduloAcompanante01">
+                            <div class="moduloAcompanante01__dibujo" role="img" aria-label="Vaso de refresco con pajita">
+                                <span class="moduloAcompanante01__sombra"></span>
+                                <span class="moduloAcompanante01__pajita"></span>
+                                <span class="moduloAcompanante01__vaso"></span>
+                                <span class="moduloAcompanante01__tapa"></span>
+                            </div>
+                            <figcaption class="moduloAcompanante01__nombre">Refresco</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="moduloAcompanante01">
+                            <div class="moduloAcompanante01__dibujo" role="img" aria-label="Botella de agua">
+                                <span class="moduloAcompanante01__sombra"></span>
+                                <span class="moduloAcompanante01__botella"></span>
+                                <span class="moduloAcompanante01__cuello"></span>
+                                <span class="moduloAcompanante01__tapon"></span>
+                                <span class="moduloAcompanante01__etiqueta"></span>
+                            </div>
+                            <figcaption class="moduloAcompanante01__nombre">Agua</figcaption>
+                        </figure>
+                    </li>
+                </ul>
+            </section>
+
             <section aria-labelledby="showroom-moduloFoodtruck01-title">
                 <h2 id="showroom-moduloFoodtruck01-title">moduloFoodtruck01</h2>
 
