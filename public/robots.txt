@@ -1,4 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Base de formación: permitir indexación y configurar sitemap al publicar.
+# Sitemap con las páginas indexables en es/eu (RUTA de producción del .env).
+Sitemap: https://cw-profe.webda.eus/sitemap.xml

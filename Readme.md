@@ -98,6 +98,14 @@ Primero vuelve a ejecutar el build y después sirve `dist/` con PHP en [http://l
 
 Para servir un build ya generado sin recompilar: `node scripts/preview.mjs`. Preview es una comprobación local, no el servidor de producción. Detener con `Ctrl+C`.
 
+### Tabla de alérgenos en PDF
+
+```powershell
+npm run alergenos
+```
+
+Genera `public/assets/docs/alergenos-es.pdf` y `alergenos-eu.pdf` con los datos de `App/config/alergenos.php` y los nombres de `App/config/carta.php`. La carta los enlaza desde su sección de alérgenos y el build los copia a `dist/`. Necesita PHP y Chrome/Chromium (si no está en una ruta habitual, indicarla con `CHROME_PATH`). Volver a ejecutarlo después de cada cambio de esos datos. Mientras `confirmado` sea `false`, la tabla es un borrador deducido de los ingredientes: el PDF lleva la marca de borrador y la web lo presenta como provisional.
+
 ## Estructura y flujo
 
 ```text

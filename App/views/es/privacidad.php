@@ -9,7 +9,7 @@
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/politica-de-privacidad")) ?>" />
         <title>Política de privacidad | El Forajido Burger Wagon</title>
         <meta name="description" content="Cómo trata El Forajido Burger Wagon los datos que envías en los formularios de eventos y pedidos, y cómo ejercer tus derechos." />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="El Forajido Burger Wagon" />

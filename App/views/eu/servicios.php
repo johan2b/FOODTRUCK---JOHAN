@@ -5,6 +5,8 @@ $euros = fn(int $centimos): string => number_format($centimos / 100, 2, ",", "."
 // Menús (papas + bebida por un suplemento): App/config/menu.php. Cada opción es
 // otra línea del carrito, con id "<hamburguesa>--menu-<opción>".
 $menu = require app_path("config/menu.php");
+// Tabla de alérgenos (PDF generado con npm run alergenos): App/config/alergenos.php.
+$alergenos = require app_path("config/alergenos.php");
 $valor = fn(int $centimos): string => number_format($centimos / 100, 2, ".", "");
 // Karta (euskera): cada hamburguesa se pinta con artProducto01. Su foto está en
 // public/assets/img/views/burgers/<slug>.webp y "dibujo" es su texto alternativo.
@@ -293,6 +295,18 @@ $hamburguesas = [
                     <div class="sect02-bis__cabecera sect02-bis__cabecera--centrado">
                         <h2 id="servicios-alergenos-eu" class="sect02-bis__titulo sect02-bis__titulo--menor">Alergenoak edo zalantzak? Galdetu sukaldariari</h2>
                         <p class="sect02-bis__texto">Glutenik gabeko ogia eskuragarri burger guztietarako (+1 €)</p>
+                        <a
+                            class="moduloBoton03 moduloBoton03--oscuro"
+                            href="<?= asset("assets/docs/alergenos-eu.pdf") ?>"
+                            type="application/pdf"
+                            target="_blank"
+                            rel="noopener"
+                            title="Gure hanburgesen alergenoen taula PDFan (fitxa berri batean irekitzen da)"
+                            >Alergenoen taula (PDF)</a
+                        >
+                        <?php if (!$alergenos["confirmado"]): ?>
+                            <p class="sect02-bis__texto">Behin-behineko taula, sukaldeak baieztatzeko zain. Alergiaren bat baduzu, galdetu beti sukaldariari.</p>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>

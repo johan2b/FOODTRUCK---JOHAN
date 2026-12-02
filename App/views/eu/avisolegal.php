@@ -9,7 +9,7 @@
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/aviso-legal")) ?>" />
         <title>Lege-oharra | El Forajido Burger Wagon</title>
         <meta name="description" content="El Forajido Burger Wagon webgunearen titularraren datuak eta gunearen erabilera-baldintzak." />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="eu_ES" />
         <meta property="og:site_name" content="El Forajido Burger Wagon" />

@@ -9,7 +9,7 @@
         <link rel="alternate" hreflang="x-default" href="<?= e(app_url("/es/gestion-de-cookies")) ?>" />
         <title>Gestión de cookies | El Forajido Burger Wagon</title>
         <meta name="description" content="Qué cookies y qué almacenamiento del navegador usa la web de El Forajido Burger Wagon y cómo cambiar tu consentimiento." />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_ES" />
         <meta property="og:site_name" content="El Forajido Burger Wagon" />

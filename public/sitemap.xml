@@ -1,16 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sustituir example.com por el dominio del ejercicio antes de publicar. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/es</loc></url>
-  <url><loc>https://example.com/es/quienessomos</loc></url>
-  <url><loc>https://example.com/es/eventos</loc></url>
-  <url><loc>https://example.com/es/nuestras-hamburguesas</loc></url>
-  <url><loc>https://example.com/es/servicio1</loc></url>
-  <url><loc>https://example.com/es/servicio2</loc></url>
-  <url><loc>https://example.com/eu</loc></url>
-  <url><loc>https://example.com/eu/quienessomos</loc></url>
-  <url><loc>https://example.com/eu/contacto</loc></url>
-  <url><loc>https://example.com/eu/gure-hanburgesak</loc></url>
-  <url><loc>https://example.com/eu/servicio1</loc></url>
-  <url><loc>https://example.com/eu/servicio2</loc></url>
+<!--
+    Sitemap de El Forajido (es/eu). Dominio: RUTA de producción del .env.
+    - Solo páginas indexables con canonical propio. Fuera: 404, showroom,
+      FAQ (canonical a /es) y las plantillas servicio1/servicio2.
+    - Cada URL declara sus equivalentes con xhtml:link, igual que el hreflang
+      de su vista (x-default = castellano). Las rutas salen de App/config/config.php.
+    - lastmod: último commit de la vista de cada idioma.
+-->
+<urlset
+    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+    <!-- Inicio -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es" />
+    </url>
+
+    <!-- Nuestras hamburguesas (la carta) -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/nuestras-hamburguesas</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/nuestras-hamburguesas" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/gure-hanburgesak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/nuestras-hamburguesas" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/gure-hanburgesak</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/nuestras-hamburguesas" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/gure-hanburgesak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/nuestras-hamburguesas" />
+    </url>
+
+    <!-- Pedidos para llevar -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/pedidos</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/pedidos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/eskaerak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/pedidos" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/eskaerak</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/pedidos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/eskaerak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/pedidos" />
+    </url>
+
+    <!-- Eventos -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/eventos</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/eventos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/ekitaldiak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/eventos" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/ekitaldiak</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/eventos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/ekitaldiak" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/eventos" />
+    </url>
+
+    <!-- Quiénes somos -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/quienes-somos</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/quienes-somos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/nortzuk-gara" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/quienes-somos" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/nortzuk-gara</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/quienes-somos" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/nortzuk-gara" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/quienes-somos" />
+    </url>
+
+    <!-- Aviso legal -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/aviso-legal</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/aviso-legal" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/lege-oharra" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/aviso-legal" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/lege-oharra</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/aviso-legal" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/lege-oharra" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/aviso-legal" />
+    </url>
+
+    <!-- Política de privacidad -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/politica-de-privacidad</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/politica-de-privacidad" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/pribatutasun-politika" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/politica-de-privacidad" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/pribatutasun-politika</loc>
+        <lastmod>2026-11-26</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/politica-de-privacidad" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/pribatutasun-politika" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/politica-de-privacidad" />
+    </url>
+
+    <!-- Gestión de cookies -->
+    <url>
+        <loc>https://cw-profe.webda.eus/es/gestion-de-cookies</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/gestion-de-cookies" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/cookieen-kudeaketa" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/gestion-de-cookies" />
+    </url>
+    <url>
+        <loc>https://cw-profe.webda.eus/eu/cookieen-kudeaketa</loc>
+        <lastmod>2026-11-30</lastmod>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://cw-profe.webda.eus/es/gestion-de-cookies" />
+        <xhtml:link rel="alternate" hreflang="eu" href="https://cw-profe.webda.eus/eu/cookieen-kudeaketa" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://cw-profe.webda.eus/es/gestion-de-cookies" />
+    </url>
 </urlset>

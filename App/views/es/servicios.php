@@ -5,6 +5,8 @@ $euros = fn(int $centimos): string => number_format($centimos / 100, 2, ",", "."
 // Menús (papas + bebida por un suplemento): App/config/menu.php. Cada opción es
 // otra línea del carrito, con id "<hamburguesa>--menu-<opción>".
 $menu = require app_path("config/menu.php");
+// Tabla de alérgenos (PDF generado con npm run alergenos): App/config/alergenos.php.
+$alergenos = require app_path("config/alergenos.php");
 $valor = fn(int $centimos): string => number_format($centimos / 100, 2, ".", "");
 // Carta: cada hamburguesa se pinta con artProducto01. Su foto está en
 // public/assets/img/views/burgers/<slug>.webp y "dibujo" es su texto alternativo.
@@ -293,6 +295,18 @@ $hamburguesas = [
                     <div class="sect02-bis__cabecera sect02-bis__cabecera--centrado">
                         <h2 id="servicios-alergenos-es" class="sect02-bis__titulo sect02-bis__titulo--menor">¿Alérgenos o dudas? Pregunta al cocinero</h2>
                         <p class="sect02-bis__texto">Pan sin gluten disponible para todas las burgers (+1 €)</p>
+                        <a
+                            class="moduloBoton03 moduloBoton03--oscuro"
+                            href="<?= asset("assets/docs/alergenos-es.pdf") ?>"
+                            type="application/pdf"
+                            target="_blank"
+                            rel="noopener"
+                            title="Tabla de alérgenos de nuestras hamburguesas en PDF (se abre en una pestaña nueva)"
+                            >Tabla de alérgenos (PDF)</a
+                        >
+                        <?php if (!$alergenos["confirmado"]): ?>
+                            <p class="sect02-bis__texto">Tabla provisional, pendiente de validar por cocina. Si tienes alguna alergia, consulta siempre al cocinero.</p>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>

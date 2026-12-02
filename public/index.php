@@ -26,6 +26,15 @@ $requestMethod = strtoupper($_SERVER["REQUEST_METHOD"] ?? "GET");
 
 $url = urldecode($requestPath);
 
+// Una sola URL por página: "/es/pedidos/" redirige (301) a "/es/pedidos",
+// conservando la query. Solo en GET/HEAD para no perder datos de un POST.
+if ($url !== "/" && str_ends_with($requestPath, "/") && in_array($requestMethod, ["GET", "HEAD"], true)) {
+    $query = parse_url($_SERVER["REQUEST_URI"] ?? "", PHP_URL_QUERY);
+    header("HTTP/1.1 301 Moved Permanently");
+    header("Location: " . app_url(rtrim($requestPath, "/")) . ($query ? "?" . $query : ""));
+    exit();
+}
+
 if ($url !== "/") {
     $url = rtrim($url, "/");
 }

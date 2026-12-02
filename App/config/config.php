@@ -1,7 +1,8 @@
 <?php
 
 return [
-    "langs" => ["es", "eu", "en"],
+    // Solo idiomas con rutas y vistas: uno sin ellas (antes "en") daba error 500.
+    "langs" => ["es", "eu"],
     "lang_default" => env("LANG_DEFAULT", "es"),
     "global_routes" => [
         "/showroom" => ["view" => "showroom.php", "resources" => "src/assets/js/showroom.js"],
