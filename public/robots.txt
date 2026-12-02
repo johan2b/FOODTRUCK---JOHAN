@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap con las páginas indexables en es/eu (RUTA de producción del .env).
-Sitemap: https://cw-profe.webda.eus/sitemap.xml
+Sitemap: https://alm-area.com/wl/johan/pfinal/www/sitemap.xml
