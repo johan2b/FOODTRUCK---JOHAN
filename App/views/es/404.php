@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="es">
     <head>
+        <?php require app_path("includes/gtm.php"); ?>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
         <title>Página no encontrada | Stack</title>
