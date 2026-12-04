@@ -228,7 +228,6 @@ SMTP_PASSWORD=
 EMAIL_WEB=info@example.com
 EMAIL_ADMIN=admin@example.com
 COOKIELAD_API_KEY=
-GTM_ID=
 ```
 
 ### Ejemplo de producción
@@ -246,14 +245,13 @@ SMTP_PASSWORD=
 EMAIL_WEB=info@example.com
 EMAIL_ADMIN=admin@example.com
 COOKIELAD_API_KEY=
-GTM_ID=
 ```
 
 La URL de `RUTA` no lleva `/dist`, `/public` ni `/www`: esas son carpetas del servidor, no necesariamente parte de la URL. Si el sitio se publica realmente en `https://example.com/curso`, usar esa URL completa con `/curso`. Ese path se utiliza también para normalizar rutas y crear enlaces. `app_url()` toma host/protocolo de la petición; detrás de un proxy, configurar correctamente HTTPS y el host en el servidor.
 
 Para activar correo real, rellenar SMTP y destinatarios y cambiar a `MAIL_ENABLED=true`. El mailer actual utiliza autenticación SMTP, SMTPS y puerto **465**, fijados en `App/app/envioPhpMailer.php`; añadir `SMTP_PORT=587` a `.env` no cambia ese comportamiento. Si el proveedor exige otro transporte, hay que adaptar el mailer expresamente.
 
-`MAIL_ENABLED=false` evita el envío, pero el formulario devolverá un error al intentar enviar datos válidos: no es un simulador de entrega correcta. CookieLad solo se incluye con `COOKIELAD_API_KEY` no vacía, y la etiqueta de Google (`App/includes/gtm.php`, justo después de `<head>` en cada vista) solo con `GTM_ID` no vacío. El `.env` local existente conserva sus valores al actualizar la plantilla: revisar si tenía correo o CookieLad activos antes de probar.
+`MAIL_ENABLED=false` evita el envío, pero el formulario devolverá un error al intentar enviar datos válidos: no es un simulador de entrega correcta. CookieLad solo se incluye con `COOKIELAD_API_KEY` no vacía. El `.env` local existente conserva sus valores al actualizar la plantilla: revisar si tenía correo o CookieLad activos antes de probar.
 
 No guardar `.env` en Git, subirlo al document root ni poner contraseñas en variables `VITE_*`, que pueden publicarse en el JavaScript del navegador. `.env.example` sí se versiona porque solo contiene valores ficticios.
 
